@@ -1,0 +1,8 @@
+numpy>=1.26,<3
+scipy>=1.11,<2
+sounddevice>=0.4.6,<1
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
+requests>=2.31,<3
+# pywebview's pyobjc dependencies are Darwin-only through upstream sys_platform markers.
+pywebview>=5,<7

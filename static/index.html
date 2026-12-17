@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AuraSim Pro · Scientific Headphone Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--bg:#090b0d;--panel:#101316;--panel2:#15191d;--line:#272c31;--amber:#e8b76a;--cyan:#66d5dd;--muted:#7c858e;--text:#e7e9e8}
+    *{box-sizing:border-box}html{background:var(--bg);color-scheme:dark}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1a2024 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;font-size:13px;letter-spacing:.01em}
+    button,select,input{font:inherit}button{cursor:pointer}.panel{background:linear-gradient(145deg,rgba(22,26,30,.96),rgba(13,16,19,.98));border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 36px #0003,inset 0 1px 0 #fff04}.panel-title{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#929ba4;font-weight:650;display:flex;align-items:center;gap:8px}.panel-title:before{content:"";width:3px;height:11px;background:var(--amber);border-radius:2px;box-shadow:0 0 10px #e8b76a44}
+    .control{height:36px;background:#0c0f11;border:1px solid #30363b;border-radius:6px;padding:0 30px 0 10px;color:#d9dedf;outline:none;min-width:0}.control:focus{border-color:#b38e54;box-shadow:0 0 0 2px #e8b76a12}.control:disabled{opacity:.45}.label{font-size:10px;color:#7f8992;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;display:block}
+    .btn{height:36px;border:1px solid #373d42;background:linear-gradient(#20252a,#171b1f);border-radius:6px;color:#d6dbdc;padding:0 14px;transition:.16s;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.btn:hover{border-color:#657079;background:#252b30}.btn:active{transform:translateY(1px)}.btn.primary{background:linear-gradient(135deg,#d9ad65,#b88846);color:#15120e;border-color:#efc982;font-weight:700;box-shadow:0 4px 20px #d7a6531c}.btn.primary.running{background:linear-gradient(135deg,#803f38,#562924);border-color:#a75b51;color:#ffe9e2}.btn.cyan{color:var(--cyan);border-color:#31565b;background:#122125}.btn.active{border-color:var(--amber);color:var(--amber);background:#2a2217}.btn:disabled{opacity:.4;cursor:not-allowed}
+    .led{width:7px;height:7px;border-radius:50%;background:#41474c;box-shadow:inset 0 0 2px #000}.led.on{background:#78d6ae;box-shadow:0 0 9px #61d4a799}.led.warn{background:#f06e5f;box-shadow:0 0 10px #f06e5f}.tiny{font-size:10px;color:var(--muted)}.mono{font-family:"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}.gold{color:var(--amber)}.cyan-text{color:var(--cyan)}
+    input[type=range]{appearance:none;height:4px;border-radius:4px;background:linear-gradient(90deg,#b88c4d var(--fill,50%),#343a3f var(--fill,50%));outline:none;width:100%}input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#e8c48b;border:2px solid #34291c;box-shadow:0 0 0 1px #b88c4d,0 1px 6px #000}
+    .switch{position:relative;width:34px;height:19px;display:inline-block;flex:none}.switch input{opacity:0;width:0;height:0}.switch span{position:absolute;inset:0;background:#30363b;border:1px solid #454c51;border-radius:20px;transition:.18s}.switch span:before{content:"";position:absolute;width:13px;height:13px;left:2px;top:2px;border-radius:50%;background:#92999e;transition:.18s}.switch input:checked+span{background:#715a34;border-color:#b38c4f}.switch input:checked+span:before{transform:translateX(15px);background:#f0c982}
+    .tab{border:0;border-bottom:2px solid transparent;background:none;color:#79838c;padding:17px 20px 14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.tab.active{color:var(--amber);border-color:var(--amber)}.tab-page{display:none}.tab-page.active{display:block}
+    .preset-card{position:relative;text-align:left;border:1px solid #2b3136;background:#121619;border-radius:8px;color:#d4d9da;transition:.15s;width:100%;overflow:hidden}.preset-card:hover{border-color:#596168;transform:translateY(-1px)}.preset-card.selected{border-color:#9b7a48;background:linear-gradient(120deg,#2b241a,#171a1b);box-shadow:inset 2px 0 #e8b76a}.preset-select{display:block;text-align:left;width:100%;border:0;background:transparent;color:inherit;padding:12px 34px 12px 12px}.preset-name{font-size:12px;font-weight:600;line-height:1.35}.preset-style{font-size:10px;color:#7e8991;margin-top:5px;line-height:1.35}.preset-price{font-size:10px;color:#d8b06a;margin-top:6px;line-height:1.35}.preset-card.selected .preset-style{color:#b9a483}.favorite-toggle{position:absolute;right:7px;top:7px;width:25px;height:25px;border:0;border-radius:5px;background:transparent;color:#515b63;font-size:17px;line-height:1;z-index:2}.favorite-toggle:hover{background:#ffffff08;color:#c6a469}.favorite-toggle.active{color:#e8b76a;text-shadow:0 0 10px #e8b76a55}.museum-tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}.museum-tabs::-webkit-scrollbar{display:none}.museum-tab{flex:none;border:1px solid #30373c;background:#101417;color:#818c94;border-radius:5px;padding:7px 11px;font-size:10px;white-space:nowrap}.museum-tab:hover{color:#d5dcde;border-color:#59636a}.museum-tab.active{color:#e8b76a;border-color:#80673f;background:#241e15}.museum-search{height:31px;width:210px;flex:none;border:1px solid #30373c;border-radius:5px;background:#0b0e10;color:#dce1e2;padding:0 10px;font-size:11px;outline:none}.museum-search:focus{border-color:#8c7046}
+    .search-result{display:flex;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid #23282d}.search-result:hover{background:#ffffff03}.search-result button{font-size:10px;padding:3px 7px;border:1px solid #3b444a;border-radius:4px;background:#191e22;color:#aeb8bd}.search-result button:hover{border-color:#b18d55;color:var(--amber)}
+    .canvas-wrap{position:relative;width:100%;height:290px}.canvas-wrap.spectrum{height:236px}canvas{display:block;width:100%;height:100%}.legend-dot{display:inline-block;width:17px;height:2px;vertical-align:middle;margin-right:5px}.legend-dot.dashed{height:0;border-top:1px dashed #89949c}
+    .meter{width:17px;height:174px;position:relative;background:#080a0b;border:1px solid #2d3337;border-radius:3px;overflow:hidden}.meter-fill{position:absolute;inset:0;transform-origin:bottom;transform:scaleY(0);background:linear-gradient(to top,#3f9b7d 0%,#74bd89 60%,#d4b45f 82%,#d76354 96%);transition:transform 45ms linear}.meter-peak{position:absolute;height:1px;background:#e9e9dc;left:0;right:0;bottom:0;box-shadow:0 0 3px #fff}.meter-scale{position:absolute;inset:0;background:repeating-linear-gradient(to top,transparent 0,transparent 12px,#0007 13px,#0007 14px);pointer-events:none}
+    .segmented{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#0b0e10;border:1px solid #2d3338;padding:3px;border-radius:7px;gap:3px}.segmented button{border:0;border-radius:4px;background:transparent;color:#7f8991;padding:7px 4px;font-size:10px}.segmented button.active{background:#30302b;color:#edc586;box-shadow:0 1px 4px #0008}.segmented.cyan-seg button.active{background:#163138;color:#77d8df}
+    .abx-slot{height:90px;border:1px solid #343b41;border-radius:10px;background:linear-gradient(145deg,#1a1f23,#101316);color:#e1e5e5;font-size:24px;font-family:"SF Mono",monospace;letter-spacing:.08em;transition:.16s}.abx-slot:hover{border-color:#7b8991}.abx-slot.listening{border-color:var(--cyan);color:var(--cyan);background:#14272a;box-shadow:0 0 25px #66d5dd13}.abx-slot:disabled{opacity:.35}.round-dot{height:3px;flex:1;border-radius:2px;background:#30363b}.round-dot.done{background:#b48d50}.round-dot.current{background:var(--cyan);box-shadow:0 0 8px #66d5dd55}
+    .toast-stack{position:fixed;right:20px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:390px}.toast{padding:12px 16px;border:1px solid #495158;border-left:3px solid var(--cyan);border-radius:7px;background:#161b1fee;box-shadow:0 8px 28px #0008;color:#dfe5e5;animation:toastin .2s ease-out}.toast.error{border-left-color:#e46e5f}.toast.success{border-left-color:#e8b76a}@keyframes toastin{from{opacity:0;transform:translateY(8px)}}
+    .health-pill{height:27px;padding:0 9px;border-radius:20px;border:1px solid #394148;background:#13171a;color:#8c979e;font-size:10px;white-space:nowrap}.health-pill.healthy{color:#7ed8ae;border-color:#315b49;background:#112019}.health-pill.warning{color:#e5bb68;border-color:#6c5530;background:#241e12}.health-pill.error{color:#f18376;border-color:#743e37;background:#291615}.diagnostic-banner{padding:8px 16px;background:#321b18;border-top:1px solid #703c34;border-bottom:1px solid #703c34;color:#ffb0a4;font-size:11px;line-height:1.5;display:flex;align-items:center;gap:12px}.diagnostic-banner.warning{background:#2b2415;border-color:#6e5930;color:#e8c787}.diagnostic-banner button{margin-left:auto;border:0;background:transparent;color:#d99287;font-size:16px}.diagnostics-backdrop{position:fixed;inset:0;background:#0008;z-index:55;backdrop-filter:blur(2px)}.diagnostics-drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);z-index:60;background:#0e1215;border-left:1px solid #343b40;box-shadow:-20px 0 60px #0008;transform:translateX(102%);transition:transform .22s ease;overflow-y:auto}.diagnostics-drawer.open{transform:translateX(0)}.diag-card{background:#13181c;border:1px solid #293137;border-radius:8px;padding:13px}.diag-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#77838b}.diag-value{font-family:"SF Mono",monospace;font-size:18px;margin-top:5px}.diag-bar{height:7px;background:#252c31;border-radius:6px;overflow:hidden}.diag-bar>div{height:100%;width:0;background:linear-gradient(90deg,#4fa585,#7dd8b0);transition:width .15s}.diag-event{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #242a2f;font-size:10px;line-height:1.45}.diag-event time{font-family:"SF Mono",monospace;color:#68767f}.diag-event span{color:#b3bdc2}
+    .scroll{scrollbar-width:thin;scrollbar-color:#394147 transparent}.scroll::-webkit-scrollbar{width:5px}.scroll::-webkit-scrollbar-thumb{background:#394147;border-radius:4px}.blind-mask{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0d1114eF;z-index:2;color:#a9b3b8;letter-spacing:.1em}.blind .blind-mask{display:flex}.blind canvas{filter:blur(12px);opacity:.2}
+    @media(max-width:1100px){.canvas-wrap{height:260px}.desktop-order{order:-1}}@media(max-width:640px){.canvas-wrap{height:240px}.canvas-wrap.spectrum{height:210px}.tab{padding-left:12px;padding-right:12px}.hide-mobile{display:none}}
+  </style>
+</head>
+<body>
+<header class="border-b border-[#2a2f33] bg-[#0d1012]/95 sticky top-0 z-40 backdrop-blur-xl">
+  <div class="h-[58px] px-4 lg:px-6 flex items-center gap-4">
+    <div class="flex items-center gap-3 min-w-[220px]">
+      <svg width="29" height="29" viewBox="0 0 30 30" fill="none"><rect x="1" y="1" width="28" height="28" rx="7" stroke="#a98249"/><path d="M5 16h3l2-8 4 15 4-18 3 11h4" stroke="#e8b76a" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <div><div class="font-semibold tracking-[.18em] text-[14px]">AURASIM <span class="gold">PRO</span></div><div class="text-[8px] tracking-[.2em] text-[#69737c]">SCIENTIFIC HEADPHONE STUDIO</div></div>
+    </div>
+    <nav class="flex h-full ml-2"><button class="tab active" data-tab="studio">Studio</button><button class="tab" data-tab="library">AutoEq Library</button><button class="tab" data-tab="abx">ABX Lab</button></nav>
+    <div class="ml-auto flex items-center gap-3">
+      <div class="hidden md:flex items-center gap-2 text-[10px] text-[#8e989f]"><span id="streamLed" class="led"></span><span id="streamState">ENGINE STANDBY</span></div>
+      <button id="healthCapsule" class="health-pill" title="打开音频健康与自诊断中心">● 引擎待命</button>
+      <button id="resetEngine" class="btn !h-[27px] !px-2 !text-[10px]" title="安全关闭所有流并重新初始化 PortAudio">↻ 刷新/重置引擎</button>
+      <button id="streamButton" class="btn primary min-w-[112px]"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span>启动音频</span></button>
+    </div>
+  </div>
+  <div id="platformHint" class="h-7 px-4 flex items-center justify-center border-t border-[#2b2821] bg-[#17150f]/80 text-[10px] tracking-[.04em] text-[#b8a27b]">使用前请手动将 macOS 声音输出切至 BlackHole 2ch（并确认其音量非静音）</div>
+  <div id="diagnosticBanner" class="diagnostic-banner hidden" role="alert"><span id="diagnosticText"></span><button id="dismissDiagnostic" aria-label="关闭诊断提示">×</button></div>
+  <div class="px-4 lg:px-6 py-3 border-t border-[#22272b] bg-[#101316] flex flex-wrap items-end gap-x-4 gap-y-3">
+    <div class="w-[210px] flex-1 min-w-[180px] max-w-[310px]"><label class="label">Virtual input</label><select id="inputDevice" class="control w-full"></select></div>
+    <svg class="mb-3 text-[#4f5961] hide-mobile" width="17" height="12" viewBox="0 0 17 12"><path d="M1 6h13m-4-4 4 4-4 4" stroke="currentColor" fill="none"/></svg>
+    <div class="w-[210px] flex-1 min-w-[180px] max-w-[310px]"><label class="label">Physical output</label><select id="outputDevice" class="control w-full"></select></div>
+    <div><label class="label">Buffer</label><select id="blocksize" class="control w-[96px]"><option value="512">512</option><option value="1024">1024</option><option value="2048" selected>2048</option></select></div>
+    <div class="min-w-[135px]"><label class="label">Clock / latency</label><div class="h-9 flex items-center gap-2 mono text-[11px]"><span id="clockLed" class="led"></span><span id="sampleRate">48.0 kHz</span><span class="text-[#3d454b]">/</span><span id="latency" class="text-[#8d969d]">-- ms</span></div></div>
+    <div class="w-[205px] ml-auto"><label class="label flex justify-between"><span>Master volume</span><span id="volumeValue" class="mono gold">80% · -1.94 dB</span></label><div class="h-9 flex items-center"><input id="volume" type="range" min="0" max="150" value="80"></div></div>
+    <button id="bypassButton" class="btn h-9" title="快捷键 B 或空格"><span class="w-1.5 h-1.5 rounded-full bg-current opacity-60"></span>Bypass <span class="text-[9px] opacity-40 ml-1">B</span></button>
+  </div>
+</header>
+
+<main class="p-4 lg:p-6 max-w-[1900px] mx-auto">
+  <section id="page-studio" class="tab-page active">
+    <div class="grid grid-cols-1 xl:grid-cols-[300px_minmax(0,1fr)] gap-4">
+      <aside class="space-y-4">
+        <div class="panel p-4">
+          <div class="panel-title mb-4">01 · Source calibration</div>
+          <label class="label">我的耳机 / AutoEq 源预设</label>
+          <select id="sourcePreset" class="control w-full mb-3"></select>
+          <div class="flex items-center justify-between py-2"><div><div class="text-[12px]">源耳机矫正</div><div class="tiny mt-1">正向 AutoEq · 校准至目标基准</div></div><label class="switch"><input id="sourceEnabled" type="checkbox" checked><span></span></label></div>
+          <div class="flex items-center justify-between py-2 border-t border-[#252a2e]"><div><div class="text-[12px]">60Hz 以下防爆音保护</div><div class="tiny mt-1">限制净正向低频增益</div></div><label class="switch"><input id="lowSafety" type="checkbox" checked><span></span></label></div>
+          <div id="lowCapRow" class="pt-2"><label class="label flex justify-between"><span>低频安全上限</span><span id="lowCapValue" class="mono gold">+8 dB</span></label><input id="lowCap" type="range" min="0" max="12" step="1" value="8"></div>
+          <div id="deviceBindingHint" class="tiny leading-4 mt-3">输出设备记忆联动已启用</div>
+          <details class="mt-4 pt-3 border-t border-[#252a2e]">
+            <summary class="btn w-full !text-[10px] cursor-pointer">导入外部 PEQ 曲线 (.txt)</summary>
+            <div class="space-y-2 mt-3"><input id="sourceImportName" class="control w-full !text-[10px]" placeholder="耳机名称，例如 AirPods Pro 3">
+            <select id="sourceImportType" class="control w-full !text-[10px]"><option value="unknown">类型未知 · 保持当前低频设置</option><option value="open_ear">open_ear · 半入耳</option><option value="sealed_iem">sealed_iem · 密闭入耳</option><option value="closed_on_ear">closed_on_ear · 封闭压耳</option><option value="closed_over_ear">封闭包耳</option><option value="semi_open_over_ear">半开放包耳</option><option value="open_over_ear">开放包耳</option></select>
+            <textarea id="sourceImportText" class="control w-full !h-24 !py-2 !px-2 !text-[9px] resize-none" placeholder="粘贴 Equalizer APO / Squiglink / autoeq.app PEQ 文本"></textarea>
+            <input id="sourcePresetFile" type="file" accept=".txt" class="hidden"><div class="flex gap-2"><button id="chooseSourceFile" class="btn flex-1 !text-[10px]">选择 TXT</button><button id="saveSourceImport" class="btn primary flex-1 !text-[10px]">保存并使用</button></div><p class="tiny leading-4">保存到 data/custom_sources.json；支持 PK/LSC/HSC, Fc, Gain, Q 格式。</p></div>
+          </details>
+        </div>
+      </aside>
+
+      <div class="space-y-4 min-w-0">
+        <div id="responsePanel" class="panel p-4 lg:p-5 relative">
+          <div class="blind-mask">ABX BLIND MODE · 曲线已隐藏</div>
+          <div class="flex flex-wrap items-start gap-3 mb-3">
+            <div><div class="panel-title">Live transfer function</div><div class="text-[11px] text-[#6e7881] mt-2">20 Hz — 20 kHz · RBJ biquad cascade · 256 log points</div></div>
+            <div class="ml-auto flex flex-wrap gap-x-4 gap-y-2 text-[10px] text-[#939ca3]">
+              <span><i class="legend-dot dashed"></i>源矫正</span><span><i class="legend-dot" style="background:var(--cyan)"></i>目标特征</span><span><i class="legend-dot" style="background:var(--amber)"></i>实际总响应</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-2 mb-3 border-y border-[#252a2e]"><div><div class="text-[12px]">严格等响度对比 <span class="tiny">· Equal-Loudness Lock</span></div><div class="tiny mt-1">BS.1770 K 加权粉噪积分 · 统一 -8.5 dB 净空 · ABX 强制</div></div><label class="switch" title="以静态线性增益对齐所有预设与 Bypass"><input id="strictLoudness" type="checkbox" checked><span></span></label></div>
+          <div class="canvas-wrap"><canvas id="responseCanvas"></canvas></div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 pt-3 border-t border-[#282d31]">
+            <div><div class="label !mb-1">Applied filters</div><div id="filterCount" class="mono text-[12px]">-- SOS</div></div>
+            <div><div class="label !mb-1">Loudness match</div><div id="loudnessComp" class="mono text-[12px] cyan-text">-- dB</div></div>
+            <div><div id="safetyPreampLabel" class="label !mb-1">Unified headroom</div><div id="safetyPreamp" class="mono text-[12px]">-- dB</div></div>
+            <div><div class="label !mb-1">Net output gain</div><div id="netGain" class="mono text-[12px] gold">-- dB</div></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_310px] gap-4">
+          <div class="panel p-4 lg:p-5">
+            <div class="flex items-center mb-3"><div class="panel-title">Real-time spectrum</div><div class="ml-auto tiny mono">FFT 2048 · dBFS</div><span id="wsLed" class="led ml-3"></span></div>
+            <div class="flex gap-3">
+              <div class="canvas-wrap spectrum flex-1 min-w-0"><canvas id="spectrumCanvas"></canvas></div>
+              <div class="w-[57px] flex flex-col items-center pt-[5px]">
+                <div class="flex gap-2"><div><div class="meter"><div id="meterL" class="meter-fill"></div><div id="peakL" class="meter-peak"></div><div class="meter-scale"></div></div><div class="text-center tiny mt-2">L</div></div><div><div class="meter"><div id="meterR" class="meter-fill"></div><div id="peakR" class="meter-peak"></div><div class="meter-scale"></div></div><div class="text-center tiny mt-2">R</div></div></div>
+                <div class="flex items-center gap-1 mt-3"><span id="clipLed" class="led"></span><span id="clipText" class="text-[8px] text-[#8e979d]">CLIP</span></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-[#282d31]"><div><div class="label !mb-1">Short-term loudness · 3s</div><div id="shortTermLufs" class="mono text-[16px] cyan-text">-- LUFS</div></div><div><div class="label !mb-1">K-weighted loudness match</div><div id="liveLoudnessComp" class="mono text-[16px] gold">-- dB</div></div></div>
+          </div>
+
+          <div class="panel p-4 lg:p-5 space-y-5">
+            <div><div class="panel-title mb-3">03 · Intensity</div><label class="label flex justify-between"><span>模拟浓度</span><span id="intensityValue" class="mono gold">100%</span></label><input id="intensity" type="range" min="0" max="150" value="100"><div class="flex justify-between tiny mt-2"><span>0</span><span>100</span><span>150</span></div></div>
+            <div class="border-t border-[#292e32] pt-4"><div class="panel-title mb-3">04 · BS2B crossfeed</div><div id="crossfeed" class="segmented"><button data-value="off" class="active">关闭</button><button data-value="light">轻度 · 大耳</button><button data-value="medium">中度 · 音箱</button></div><p class="tiny leading-4 mt-2">低通交叉馈电，减轻头中效应。</p></div>
+            <div class="border-t border-[#292e32] pt-4"><div class="panel-title mb-3">05 · Player character</div><select id="player" class="control w-full"><option value="transparent">Transparent · 科学直推</option><option value="tube">Tube Warmth · 胆机韵味</option><option value="analog">Sony Walkman / Analog</option><option value="nos">NOS R2R · 高频滚降</option></select><div id="playerAmountRow" class="mt-3"><label class="label flex justify-between"><span>谐波强度</span><span id="playerAmountValue" class="mono gold">35%</span></label><input id="playerAmount" type="range" min="0" max="100" value="35"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel p-4 lg:p-5 mt-4">
+      <div class="flex items-center gap-3 mb-4"><div class="panel-title">02 · Headphone museum</div><span id="museumCount" class="tiny mono">37 TARGETS</span><div class="ml-auto flex items-center gap-2"><span class="tiny">目标耳机染色</span><label class="switch"><input id="targetEnabled" type="checkbox" checked><span></span></label></div></div>
+      <div class="flex items-center gap-3 mb-4">
+        <div id="museumTabs" class="museum-tabs flex-1"><button class="museum-tab active" data-category="all">全部</button><button class="museum-tab" data-category="edm_clean_u">⚡ 电子乐精选</button><button class="museum-tab" data-category="flagship_over_ear">超旗舰大耳</button><button class="museum-tab" data-category="midfi_studio">中端/监听大耳</button><button class="museum-tab" data-category="legend_iem">传奇入耳 IEM</button><button class="museum-tab" data-category="reference_lifestyle">基准/潮流</button><button class="museum-tab" data-category="favorites">★ 我的收藏</button></div>
+        <input id="museumSearch" class="museum-search" placeholder="搜索 ex1000 / 490 / 大奥…" autocomplete="off">
+      </div>
+      <div id="presetCards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-2 max-h-[390px] overflow-y-auto scroll pr-1"></div>
+    </div>
+  </section>
+
+  <section id="page-library" class="tab-page">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-4">
+      <div class="panel p-5">
+        <div class="flex flex-wrap items-start gap-3"><div><div class="panel-title">AutoEq global database</div><h1 class="text-xl font-medium mt-3">探索真实测量，而非虚构调音</h1><p class="text-[#7f8991] mt-2 text-[12px]">来自 jaakkopasanen/AutoEq 官方 results 索引。按需下载原始 ParametricEQ.txt，校验后缓存。</p></div><div class="ml-auto text-right"><div id="indexCount" class="mono text-2xl gold">6,033</div><div class="tiny">MODELS INDEXED</div></div></div>
+        <div class="relative mt-6"><svg class="absolute left-3 top-3 text-[#65717a]" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor"/><path d="M10.5 10.5L14 14" stroke="currentColor"/></svg><input id="autoeqSearch" class="control w-full !h-11 !pl-10 !text-[13px]" placeholder="搜索 6033+ 耳机，例如 Sennheiser、Moondrop、AirPods…" autocomplete="off"><div id="searchSpinner" class="hidden absolute right-3 top-3 tiny">检索中…</div></div>
+        <div id="searchHint" class="h-[380px] flex flex-col items-center justify-center text-[#59636b]"><svg width="42" height="42" viewBox="0 0 42 42" fill="none" class="mb-4 opacity-40"><path d="M9 26v-5a12 12 0 0124 0v5M9 24H5v10h7V24H9zm24 0h4v10h-7V24h3z" stroke="currentColor" stroke-width="1.3"/></svg><div class="tracking-[.12em] text-[11px]">SEARCH THE FULL AUTOEQ INDEX</div><div class="tiny mt-2">至少输入 2 个字符 · 支持多关键词</div></div>
+        <div id="searchResults" class="mt-2 max-h-[430px] overflow-y-auto scroll"></div>
+      </div>
+      <aside class="space-y-4">
+        <div class="panel p-5"><div class="panel-title mb-4">Manual import</div><p class="tiny leading-5">网络受限时，可从 AutoEq 结果目录下载“型号 ParametricEQ.txt”后导入。程序会验证 Preamp 与 Filter 行，绝不生成替代数据。</p><label class="label mt-4">导入为</label><select id="importRole" class="control w-full"><option value="target">目标耳机</option><option value="source">我的源耳机</option></select><label for="presetFile" class="btn w-full mt-3 h-20 border-dashed flex-col"><span class="gold">选择 ParametricEQ.txt</span><span class="tiny">本地读取 · 校验 · 缓存</span></label><input id="presetFile" type="file" accept=".txt" class="hidden"></div>
+        <div class="panel p-5"><div class="panel-title mb-4">Data provenance</div><div class="space-y-3 text-[11px]"><div class="flex justify-between"><span class="text-[#79848c]">上游</span><span>jaakkopasanen/AutoEq</span></div><div class="flex justify-between"><span class="text-[#79848c]">预装测量</span><span id="measuredCount" class="mono">38 models</span></div><div class="flex justify-between"><span class="text-[#79848c]">文件校验</span><span class="cyan-text">SHA-256</span></div><div class="flex justify-between"><span class="text-[#79848c]">缓存目录</span><span class="mono text-[10px]">data/</span></div></div><button id="refreshIndex" class="btn w-full mt-5">在线刷新官方索引</button><p class="tiny mt-3 leading-4">下载遵循当前终端 HTTP_PROXY / HTTPS_PROXY 环境配置。</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="page-abx" class="tab-page">
+    <div class="max-w-[1180px] mx-auto">
+      <div class="mb-5"><div class="panel-title">Double-blind listening laboratory</div><h1 class="text-2xl font-light mt-3">让耳朵投票，而不是让预期投票。</h1><p class="text-[#7c878f] mt-2">每轮独立打乱 A/B，随机选择 X；A/B 强制使用 BS.1770 严格等响度、统一净空与相同主音量。完成 10 轮后进行精确二项分布检验。</p></div>
+      <div id="abxSetup" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="panel p-5" data-abx-config="a"><div class="flex items-center mb-4"><div class="w-8 h-8 rounded border border-[#80683f] text-[#e8b76a] flex items-center justify-center mono mr-3">A</div><div><div class="font-medium">配置 A</div><div class="tiny">例如：AirPods 4 原声 / 透明直推</div></div></div><div class="abx-fields"></div></div>
+        <div class="panel p-5" data-abx-config="b"><div class="flex items-center mb-4"><div class="w-8 h-8 rounded border border-[#35646a] text-[#66d5dd] flex items-center justify-center mono mr-3">B</div><div><div class="font-medium">配置 B</div><div class="tiny">例如：模拟 HD 800 S / 胆机韵味</div></div></div><div class="abx-fields"></div></div>
+        <div class="lg:col-span-2 flex items-center flex-wrap gap-3"><button id="startAbx" class="btn primary px-7">开始 10 轮双盲测试</button><span class="tiny">开始后主控制台参数锁定，A/B/X 切换均使用单块交叉淡化。</span></div>
+      </div>
+      <div id="abxTest" class="hidden panel p-5 lg:p-8">
+        <div class="flex items-center"><div><div class="tiny tracking-[.14em]">TRIAL <span id="abxRound" class="gold">01</span> / 10</div><div class="text-lg mt-1">X 更像 A，还是更像 B？</div></div><button id="cancelAbx" class="btn ml-auto">退出测试</button></div>
+        <div id="roundDots" class="flex gap-2 my-6"></div>
+        <div class="grid grid-cols-3 gap-3 max-w-[680px] mx-auto"><button class="abx-slot" data-listen="A">A</button><button class="abx-slot" data-listen="B">B</button><button class="abx-slot" data-listen="X">X</button></div>
+        <div class="text-center tiny mt-3">点击无缝盲切 · 可不限次数反复聆听</div>
+        <div class="flex justify-center gap-3 mt-7"><button class="btn cyan px-7" data-answer="A">X = A</button><button class="btn px-7" data-answer="B">X = B</button></div>
+      </div>
+      <div id="abxResult" class="hidden panel p-8 text-center"><div class="panel-title justify-center">Statistical verdict</div><div class="text-[54px] font-light mono gold mt-5"><span id="resultCorrect">0</span><span class="text-[#495159] text-3xl"> / 10</span></div><div class="text-[#9da6ac]">正确识别次数</div><div class="inline-flex gap-8 mt-6 bg-[#0c0f11] border border-[#2c3237] rounded-lg px-7 py-4"><div><div class="label">Exact p-value</div><div id="resultP" class="mono text-lg cyan-text">--</div></div><div><div class="label">Significance</div><div id="resultSig" class="mono text-lg">--</div></div></div><p id="resultText" class="max-w-[560px] mx-auto text-[#8a959d] leading-6 mt-6"></p><button id="restartAbx" class="btn primary mt-5">再测一轮</button></div>
+    </div>
+  </section>
+</main>
+<footer class="max-w-[1900px] mx-auto px-6 pb-6 flex flex-wrap gap-3 text-[9px] tracking-[.1em] text-[#4f5961]"><span>AURASIM PRO · LOCAL REAL-TIME DSP</span><span class="ml-auto">RBJ SOS · STATEFUL STEREO · ONE-BLOCK CROSSFADE · TANH SAFETY</span></footer>
+<div id="diagnosticsBackdrop" class="diagnostics-backdrop hidden"></div>
+<aside id="diagnosticsDrawer" class="diagnostics-drawer" aria-label="音频健康与自诊断中心" aria-hidden="true">
+  <div class="p-5 border-b border-[#2c3338] sticky top-0 bg-[#0e1215]/95 backdrop-blur-xl z-10">
+    <div class="flex items-center"><div><div class="panel-title">Audio health</div><h2 class="text-lg font-medium mt-2">音频健康与自诊断中心</h2></div><button id="closeDiagnostics" class="btn ml-auto w-8 !px-0">×</button></div>
+    <div id="drawerHealth" class="health-pill inline-flex items-center mt-4">● 引擎待命</div>
+    <div id="diagState" class="tiny mono mt-2">IDLE · 空闲</div>
+  </div>
+  <div class="p-5 space-y-4">
+    <section class="diag-card">
+      <div class="diag-label">DSP compute</div><div class="flex items-end gap-2"><div id="diagDspAverage" class="diag-value">0.000</div><div class="tiny pb-1">ms avg</div><div id="diagDspPeak" class="mono text-[12px] text-[#8f9aa2] ml-auto">0.000 ms peak</div></div>
+      <div class="diag-bar mt-3"><div id="dspLoadBar"></div></div><div class="flex justify-between tiny mt-2"><span id="diagDspNote">算力待命</span><span>预算 <b id="diagBudget" class="mono font-normal">42.67 ms</b></span></div>
+    </section>
+    <section class="diag-card">
+      <div class="flex items-center"><div><div class="diag-label">Sample-level ring waterline</div><div id="ringLevelText" class="diag-value">0.0%</div></div><div class="ml-auto text-right"><div class="diag-label">Continuous PI resample</div><div id="driftAdjustments" class="mono text-lg cyan-text mt-1">0 ppm</div></div></div>
+      <div class="diag-bar mt-3"><div id="ringLevelBar"></div></div><div class="flex justify-between tiny mt-2"><span id="ringFrames">0 / 0 frames</span><span id="ringTarget">目标 180 ms</span></div><p class="tiny leading-4 mt-3">分数读指针在 ±600 ppm 内连续微调；预灌注与无听感内部微调不计入 XRun 告警。</p>
+      <div class="flex items-center justify-between gap-3 mt-3 pt-3 border-t border-[#293137]"><div><div class="text-[12px]">蓝牙高稳防抖模式</div><div class="tiny mt-1">目标缓冲提升至 240 ms，吸收更大的蓝牙突发</div></div><label class="switch"><input id="stabilityMode" type="checkbox" aria-label="蓝牙高稳防抖模式" style="position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1;opacity:.01"><span></span></label></div>
+    </section>
+    <section class="grid grid-cols-3 gap-2">
+      <div class="diag-card !p-3"><div class="diag-label">Ring XRun</div><div id="diagRingXrun" class="diag-value">0</div><div class="tiny mt-1">欠载 <span id="diagRingUnderflow">0</span> · 溢出 <span id="diagRingOverflow">0</span></div></div>
+      <div class="diag-card !p-3"><div class="diag-label">PortAudio</div><div id="diagPortXrun" class="diag-value">0</div><div class="tiny mt-1">CoreAudio / 蓝牙</div></div>
+      <div class="diag-card !p-3"><div class="diag-label">Upstream</div><div id="diagUpstream" class="diag-value">0</div><div class="tiny mt-1">音源断流</div></div>
+    </section>
+    <section class="diag-card"><div class="diag-label">Automatic attribution</div><p id="diagConclusion" class="text-[12px] leading-6 text-[#c2cbcf] mt-2">当前未检测到本地缓冲、蓝牙掉帧或上游音源断流。</p></section>
+    <section class="diag-card"><div class="flex items-center mb-2"><div class="diag-label">Recent device events · 20</div><button id="clearDiagnostics" class="btn !h-7 !px-2 !text-[10px] ml-auto">清空计数</button></div><div id="diagEvents" class="max-h-[230px] overflow-y-auto scroll"><div class="tiny py-5 text-center">暂无设备事件</div></div></section>
+    <div class="flex gap-2"><button id="copyDiagnostics" class="btn primary flex-1">一键复制诊断报告</button><button id="closeDiagnosticsBottom" class="btn">关闭</button></div>
+    <p class="tiny leading-4">报告包含状态、DSP 耗时、缓冲水位、四类计数和最近 20 条事件，不包含任何个人数据。</p>
+  </div>
+</aside>
+<div id="toasts" class="toast-stack"></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const state = {config:null, presets:[], graph:null, stream:{running:false}, spectrum:Array(96).fill(-96), displaySpectrum:Array(96).fill(-96), meter:{peak:[0,0],rms:[0,0],clip:false}, abx:false, requestSeq:0, streamPending:false, museumCategory:'all', museumQuery:'', favorites:new Set(), diagnostics:null, dismissedError:null, resetPending:false, deviceBindings:{}, lowSafetyOverrides:{}};
+try{state.favorites=new Set(JSON.parse(localStorage.getItem('aurasim-museum-favorites-v1')||'[]'))}catch{}
+for(const [key,target] of [['aurasim-device-sources-v1','deviceBindings'],['aurasim-low-safety-overrides-v1','lowSafetyOverrides']]){try{state[target]=JSON.parse(localStorage.getItem(key)||'{}')}catch{}}
+const fmtDb = v => `${v>=0?'+':''}${Number(v).toFixed(2)} dB`;
+const volumeDb = percent => percent<=0?null:percent<=100?20*Math.log10(percent/100):(percent-100)/50*6;
+const formatVolume = percent => `${percent}% · ${percent<=0?'-∞':`${volumeDb(percent)>=0?'+':''}${volumeDb(percent).toFixed(2)}`} dB`;
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const activeToasts=new Map();
+function toast(message,type=''){const text=String(message),network=type==='error'&&/failed to fetch|networkerror|load failed|网络/i.test(text),key=network?'network-error':`${type}:${text}`;if(activeToasts.has(key))return;while(activeToasts.size>=4){const [oldKey,oldEl]=activeToasts.entries().next().value;oldEl.remove();activeToasts.delete(oldKey)}const el=document.createElement('div');el.className=`toast ${type}`;el.textContent=network?'后端连接失败，请检查 AuraSim 服务是否仍在运行':text;$('#toasts').append(el);activeToasts.set(key,el);setTimeout(()=>{el.remove();if(activeToasts.get(key)===el)activeToasts.delete(key)},4200)}
+async function api(path, options={}){const response=await fetch(path,{headers:{'Content-Type':'application/json',...(options.headers||{})},...options});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.detail||`HTTP ${response.status}`);return data}
+const post=(path,data,options={})=>api(path,{...options,method:'POST',body:data===undefined?undefined:JSON.stringify(data)});
+function rangeFill(el){const p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--fill',`${p}%`)}
+$$('input[type=range]').forEach(el=>{rangeFill(el);el.addEventListener('input',()=>rangeFill(el))});
+
+$$('.tab').forEach(button=>button.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===button));$$('.tab-page').forEach(p=>p.classList.toggle('active',p.id===`page-${button.dataset.tab}`));if(button.dataset.tab==='studio'){resizeCanvases();drawResponse()}}));
+
+function populateDevices(devices,selected){
+  for(const [kind,selector,capacity] of [['input','#inputDevice','max_input_channels'],['output','#outputDevice','max_output_channels']]){
+    const el=$(selector), old=selected?selected[kind]:null;el.innerHTML='';devices.filter(d=>d[capacity]>=2).forEach(d=>{const option=document.createElement('option');option.value=d.id;option.textContent=`${d.name} · ${Math.round(d.default_samplerate/100)/10}k`;option.title=`${d.hostapi} · ${d.name}`;option.dataset.name=d.name;el.append(option)});if(old!==null&&old!==undefined)el.value=old;
+  }
+}
+function sourceOptions(selected){
+  const el=$('#sourcePreset');el.innerHTML='';
+  state.presets.filter(p=>p.role==='source').forEach(p=>{const option=new Option(p.name,p.id);option.dataset.sourceType=p.source_type||'unknown';el.add(option)});
+  if(selected)el.value=selected;
+}
+function currentOutputName(){const option=$('#outputDevice').selectedOptions[0];return option?option.dataset.name:state.stream.output_name||''}
+function currentSourcePreset(){return state.presets.find(p=>p.id===(state.config&&state.config.source_id))}
+function bindingKey(sourceId){return `${currentOutputName()}|${sourceId}`}
+function automaticLowSafety(sourceId){
+  const override=state.lowSafetyOverrides[bindingKey(sourceId)];
+  if(override!==undefined)return override;
+  const preset=state.presets.find(p=>p.id===sourceId),type=(preset&&preset.source_type)||'unknown';
+  if(type==='open_ear')return true;
+  if(type==='unknown')return state.config?state.config.low_safety:true;
+  return false;
+}
+function updateDeviceBindingHint(){
+  if(!state.config)return;const source=currentSourcePreset();
+  $('#deviceBindingHint').textContent=`${currentOutputName()||'当前输出'} → ${(source&&source.name)||state.config.source_id} · 已记忆`;
+}
+function rememberCurrentBinding(){
+  if(!state.config)return;state.deviceBindings[currentOutputName()]=state.config.source_id;
+  try{localStorage.setItem('aurasim-device-sources-v1',JSON.stringify(state.deviceBindings))}catch{}
+  updateDeviceBindingHint();
+}
+function selectSource(sourceId){
+  if(!state.config)return;
+  state.deviceBindings[currentOutputName()]=sourceId;
+  try{localStorage.setItem('aurasim-device-sources-v1',JSON.stringify(state.deviceBindings))}catch{}
+  updateConfig({source_id:sourceId,low_safety:automaticLowSafety(sourceId)});
+}
+function applyOutputBinding(){
+  if(!state.config||state.abx)return;
+  const output=currentOutputName(),bound=state.deviceBindings[output];
+  if(bound&&state.presets.some(p=>p.id===bound&&p.role==='source'))selectSource(bound);
+  else{rememberCurrentBinding();updateConfig({low_safety:automaticLowSafety(state.config.source_id)})}
+}
+const normalizeMuseum=value=>String(value).toLowerCase().replace(/[\s_\-()]/g,'');
+function renderPresets(){
+  const container=$('#presetCards'),all=state.presets.filter(p=>p.role==='target'),query=normalizeMuseum(state.museumQuery);
+  const filtered=all.filter(p=>{
+    const categoryMatch=state.museumCategory==='all'||(state.museumCategory==='favorites'?state.favorites.has(p.id):(p.category===state.museumCategory||(p.tags||[]).includes(state.museumCategory)));
+    const searchMatch=!query||normalizeMuseum(`${p.name} ${p.requested_name||''} ${p.style||''} ${p.price_note||''}`).includes(query);
+    return categoryMatch&&searchMatch;
+  });
+  $('#museumCount').textContent=state.museumCategory==='all'&&!query?`共 ${all.length} 款传奇耳机`:state.museumCategory==='edm_clean_u'&&!query?`⚡ ${filtered.length} 款电子乐精选`:`${filtered.length} / ${all.length} TARGETS`;
+  container.innerHTML='';
+  if(!filtered.length){const empty=document.createElement('div');empty.className='col-span-full text-center text-[#68737b] py-10';empty.textContent=state.museumCategory==='favorites'&&!query?'还没有收藏，点击耳机卡片右上角 ★ 即可固定到这里':'没有匹配的耳机，请更换分类或关键词';container.append(empty);return}
+  filtered.forEach(p=>{
+    const card=document.createElement('div');
+    card.className='preset-card'+(state.config&&state.config.target_id===p.id?' selected':'');
+    card.dataset.presetId=p.id;
+    const select=document.createElement('button');
+    select.className='preset-select';
+    select.innerHTML='<div class="preset-name"></div><div class="preset-style"></div><div class="preset-price"></div>';
+    select.querySelector('.preset-name').textContent=p.name;
+    select.querySelector('.preset-style').textContent=p.style;
+    const price=select.querySelector('.preset-price');
+    if(p.price_cny){price.textContent=`参考价 ¥${Number(p.price_cny).toLocaleString()}${p.price_note?' · '+p.price_note:''}`}else price.remove();
+    select.onclick=()=>updateConfig({target_id:p.id,target_enabled:true});
+    const favorite=document.createElement('button');
+    favorite.className='favorite-toggle'+(state.favorites.has(p.id)?' active':'');
+    favorite.textContent=state.favorites.has(p.id)?'★':'☆';
+    favorite.title=state.favorites.has(p.id)?'取消收藏':'收藏到我的收藏';
+    favorite.setAttribute('aria-label',favorite.title);
+    favorite.onclick=()=>{
+      if(state.favorites.has(p.id))state.favorites.delete(p.id);else state.favorites.add(p.id);
+      try{localStorage.setItem('aurasim-museum-favorites-v1',JSON.stringify([...state.favorites]))}catch(e){toast('收藏保存失败：'+e.message,'error')}
+      renderPresets();
+    };
+    card.append(select,favorite);container.append(card);
+  });
+}
+$$('.museum-tab').forEach(button=>button.onclick=()=>{state.museumCategory=button.dataset.category;$$('.museum-tab').forEach(b=>b.classList.toggle('active',b===button));renderPresets()});
+$('#museumSearch').addEventListener('input',event=>{state.museumQuery=event.target.value;renderPresets()});
+function syncControls(config){state.config=config;$('#sourcePreset').value=config.source_id;$('#sourceEnabled').checked=config.source_enabled;$('#targetEnabled').checked=config.target_enabled;$('#lowSafety').checked=config.low_safety;$('#lowCap').value=config.low_cap_db;$('#lowCapValue').textContent=`+${config.low_cap_db} dB`;$('#lowCapRow').style.opacity=config.low_safety?1:.35;$('#intensity').value=config.intensity*100;$('#intensityValue').textContent=`${Math.round(config.intensity*100)}%`;$('#player').value=config.player;$('#playerAmount').value=config.player_amount*100;$('#playerAmountValue').textContent=`${Math.round(config.player_amount*100)}%`;$('#playerAmountRow').style.display=['tube','analog'].includes(config.player)?'block':'none';$('#volume').value=config.volume*100;$('#volumeValue').textContent=formatVolume(Math.round(config.volume*100));$('#strictLoudness').checked=state.abx||config.strict_loudness;$('#strictLoudness').disabled=state.abx;$('#bypassButton').classList.toggle('active',config.bypass);$$('#crossfeed button').forEach(b=>b.classList.toggle('active',b.dataset.value===config.crossfeed));$$('input[type=range]').forEach(rangeFill);renderPresets();updateDeviceBindingHint()}
+function applyGraph(graph){if(!graph)return;state.graph=graph;state.meter.loudness_comp_db=graph.loudness_comp_db;state.meter.reference_headroom_db=graph.reference_headroom_db;$('#filterCount').textContent=`${graph.filter_count} SOS${graph.limited_low_frequency?' · LF limited':''}`;$('#loudnessComp').textContent=fmtDb(graph.loudness_comp_db);$('#safetyPreampLabel').textContent=graph.strict_loudness?'Unified headroom':'Safety preamp';$('#safetyPreamp').textContent=fmtDb(graph.safety_preamp_db);$('#netGain').textContent=fmtDb(graph.gain_db);drawResponse()}
+async function updateConfig(patch){if(state.abx)return;const seq=++state.requestSeq;try{const data=await post('/api/config',patch);if(seq!==state.requestSeq)return;syncControls(data.config);applyGraph(data.graph)}catch(error){toast(error.message,'error')}}
+async function toggleBypass(){if(state.abx)return;try{const data=await post('/api/bypass');syncControls(data.config);applyGraph(data.graph);toast(data.config.bypass?'已 Bypass：仅保留主音量与安全限幅':'已恢复完整 DSP 链路','success')}catch(e){toast(e.message,'error')}}
+$('#bypassButton').onclick=toggleBypass;
+window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName))return;if(e.code==='Space'||e.key.toLowerCase()==='b'){e.preventDefault();toggleBypass()}});
+$('#sourcePreset').onchange=e=>selectSource(e.target.value);
+$('#outputDevice').onchange=applyOutputBinding;
+for(const [selector,key] of [['#sourceEnabled','source_enabled'],['#targetEnabled','target_enabled']])$(selector).onchange=e=>updateConfig({[key]:e.target.checked});
+$('#strictLoudness').onchange=e=>updateConfig({strict_loudness:e.target.checked});
+$('#lowSafety').onchange=e=>{const checked=e.target.checked;state.lowSafetyOverrides[bindingKey(state.config.source_id)]=checked;try{localStorage.setItem('aurasim-low-safety-overrides-v1',JSON.stringify(state.lowSafetyOverrides))}catch{}updateConfig({low_safety:checked})};
+function bindRange(selector,key,scale,output,format,wait=100){const el=$(selector);let timer;el.addEventListener('input',()=>{const value=Number(el.value);$(output).textContent=format(value);clearTimeout(timer);timer=setTimeout(()=>updateConfig({[key]:value*scale}),wait)})}
+bindRange('#intensity','intensity',.01,'#intensityValue',v=>`${v}%`);bindRange('#lowCap','low_cap_db',1,'#lowCapValue',v=>`+${v} dB`);bindRange('#volume','volume',.01,'#volumeValue',formatVolume,35);bindRange('#playerAmount','player_amount',.01,'#playerAmountValue',v=>`${v}%`);
+$('#player').onchange=e=>{updateConfig({player:e.target.value});$('#playerAmountRow').style.display=['tube','analog'].includes(e.target.value)?'block':'none'};
+$$('#crossfeed button').forEach(b=>b.onclick=()=>updateConfig({crossfeed:b.dataset.value}));
+async function importExternalSource(){
+  const name=$('#sourceImportName').value.trim(),text=$('#sourceImportText').value.trim();
+  if(!name||!text){toast('请填写耳机名称并选择或粘贴 PEQ 内容','error');return}
+  const button=$('#saveSourceImport');button.disabled=true;button.textContent='正在校验...';
+  try{
+    const data=await post('/api/autoeq/import',{name,text,role:'source',source_type:$('#sourceImportType').value});
+    upsertPreset(data.preset);sourceOptions(data.preset.id);buildAbxOptions();selectSource(data.preset.id);
+    toast(`外部源耳机已持久化：${name}`,'success');
+  }catch(e){toast(e.message,'error')}finally{button.disabled=false;button.textContent='保存并使用'}
+}
+$('#chooseSourceFile').onclick=()=>$('#sourcePresetFile').click();
+$('#sourcePresetFile').onchange=async event=>{const file=event.target.files[0];if(!file)return;try{$('#sourceImportText').value=await file.text();if(!$('#sourceImportName').value)$('#sourceImportName').value=file.name.replace(/\.txt$/i,'');await importExternalSource()}catch(e){toast(e.message,'error')}finally{event.target.value=''}};
+$('#saveSourceImport').onclick=importExternalSource;
+
+async function loadState(){try{const data=await api('/api/state');state.presets=data.presets;$('#platformHint').textContent=data.platform_hint;state.stream=data.stream;$('#stabilityMode').checked=!!data.stream.stability_mode;state.abx=data.abx.active;populateDevices(data.devices,data.selected);sourceOptions(data.config.source_id);syncControls(data.config);buildAbxOptions();applyGraph(data.graph);$('#measuredCount').textContent=`${data.presets.filter(p=>!p.neutral).length} models`;$('#responsePanel').classList.toggle('blind',state.abx);$('#indexCount').textContent=data.autoeq_count.toLocaleString();updateStream(data.stream);if(!state.abx)applyOutputBinding();if(state.abx)showAbxTest(data.abx)}catch(e){toast(e.message,'error')}}
+function updateStream(stream){
+  state.stream=stream;
+  $('#stabilityMode').disabled=state.streamPending;
+  $('#streamLed').className=`led ${stream.running?'on':''}`;
+  $('#clockLed').className=`led ${stream.running?(stream.xruns?'warn':'on'):''}`;
+  const phase=stream.phase||(stream.running?'运行正常':'空闲');
+  $('#streamState').textContent=stream.state==='ERROR'?'ENGINE ERROR':stream.state==='STARTING'?phase:stream.state==='STOPPING'?'STOPPING':stream.running?'ENGINE RUNNING':'ENGINE STANDBY';
+  $('#sampleRate').textContent=`${(stream.sample_rate/1000).toFixed(1)} kHz`;
+  $('#latency').textContent=stream.latency_ms==null?`${stream.buffer_ms} ms buf`:`${stream.latency_ms} ms`;
+  const error=stream.error||'',notice=stream.notice||'',message=error||notice;
+  if(!message)state.dismissedError=null;
+  const showError=message&&message!==state.dismissedError;
+  $('#diagnosticBanner').classList.toggle('hidden',!showError);
+  $('#diagnosticBanner').classList.toggle('warning',!error&&!!notice);
+  if(showError)$('#diagnosticText').textContent=message;
+  const button=$('#streamButton');
+  button.disabled=state.streamPending;
+  button.classList.toggle('running',stream.running);
+  if(state.streamPending){button.innerHTML=`<span>${phase}</span>`;return}
+  button.innerHTML=stream.running?'<svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 2h8v8H2z" fill="currentColor"/></svg><span>停止音频</span>':'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg><span>启动音频</span>';
+}
+$('#streamButton').onclick=async()=>{
+  if(state.streamPending)return;
+  const starting=!state.stream.running,controller=new AbortController();
+  state.streamPending=true;
+  updateStream(state.stream);
+  const timeout=setTimeout(()=>controller.abort(),5000);
+  try{
+    if(!starting){
+      const data=await post('/api/stream/stop',undefined,{signal:controller.signal});
+      state.stream=data;toast('音频流已停止');
+    }else{
+      const inputOption=$('#inputDevice').selectedOptions[0],outputOption=$('#outputDevice').selectedOptions[0];
+      const input=Number($('#inputDevice').value),output=Number($('#outputDevice').value);
+      if(inputOption&&inputOption.textContent.includes('AirPods'))throw new Error('输入不能选择蓝牙耳机，请选择 CABLE Output / Monitor / BlackHole 虚拟声卡');
+      if(!inputOption||!outputOption)throw new Error('未找到可用设备，请点击“刷新/重置引擎”后重试');
+      const data=await post('/api/stream/start',{input_device:input,output_device:output,input_name:inputOption.dataset.name,output_name:outputOption.dataset.name,blocksize:Number($('#blocksize').value),stability_mode:$('#stabilityMode').checked},{signal:controller.signal});
+      state.stream=data;rememberCurrentBinding();toast('虚拟声卡 → 物理输出实时 DSP 已启动','success');
+    }
+  }catch(e){toast(e.name==='AbortError'?'音频操作超过 5 秒，请检查设备连接状态':e.message,'error')}
+  finally{clearTimeout(timeout);state.streamPending=false;updateStream(state.stream)}
+};
+
+function setupCanvas(canvas){const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);if(rect.width===0)return null;canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx,w:rect.width,h:rect.height}}
+function resizeCanvases(){setupCanvas($('#responseCanvas'));setupCanvas($('#spectrumCanvas'));drawResponse()}
+window.addEventListener('resize',()=>{clearTimeout(window.resizeTimer);window.resizeTimer=setTimeout(resizeCanvases,100)});
+const responseX=(f,w)=>Math.log10(f/20)/3*w;
+function drawResponse(){const canvas=$('#responseCanvas');if(!canvas||!canvas.width)return;const rect=canvas.getBoundingClientRect(),ctx=canvas.getContext('2d'),w=rect.width,h=rect.height;if(!w)return;ctx.clearRect(0,0,w,h);const pad={l:42,r:14,t:12,b:25},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;const y=db=>pad.t+(18-clamp(db,-24,18))/42*ph;ctx.font='9px SF Mono, Menlo, monospace';ctx.textAlign='right';ctx.textBaseline='middle';for(let db=-24;db<=18;db+=6){ctx.strokeStyle=db===0?'#3a4044':'#22282c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.l,y(db));ctx.lineTo(w-pad.r,y(db));ctx.stroke();ctx.fillStyle='#657078';ctx.fillText(`${db>0?'+':''}${db}`,pad.l-8,y(db))}ctx.textAlign='center';ctx.textBaseline='top';[20,50,100,200,500,1000,2000,5000,10000,20000].forEach(f=>{const x=pad.l+responseX(f,pw);ctx.strokeStyle='#22282c';ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();ctx.fillStyle=f===20||f===20000?'#89949b':'#657078';ctx.fillText(f>=1000?`${f/1000}k`:f,x,h-pad.b+7)});if(!state.graph)return;const plot=(values,color,width,dash=[])=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();values.forEach((db,i)=>{const x=pad.l+responseX(state.graph.frequencies[i],pw),py=y(db);i?ctx.lineTo(x,py):ctx.moveTo(x,py)});ctx.stroke();ctx.restore()};plot(state.graph.source,'#89949c',1,[5,4]);plot(state.graph.target,'#66d5dd',1.3);ctx.save();ctx.shadowColor='#e8b76a66';ctx.shadowBlur=7;plot(state.graph.total,'#e8b76a',2);ctx.restore()}
+function drawSpectrum(){const canvas=$('#spectrumCanvas');if(canvas&&canvas.width&&$('#page-studio').classList.contains('active')){const rect=canvas.getBoundingClientRect(),ctx=canvas.getContext('2d'),w=rect.width,h=rect.height,pad={l:32,r:5,t:8,b:22},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;ctx.clearRect(0,0,w,h);ctx.font='8px SF Mono, monospace';ctx.textAlign='right';ctx.textBaseline='middle';for(let db=-96;db<=0;db+=24){const y=pad.t+(0-db)/96*ph;ctx.strokeStyle='#21272b';ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillStyle='#5d686f';ctx.fillText(db,pad.l-5,y)}const points=[];for(let i=0;i<96;i++){state.displaySpectrum[i]+=(state.spectrum[i]-state.displaySpectrum[i])*.24;const x=pad.l+i/95*pw,y=pad.t+(0-state.displaySpectrum[i])/96*ph;points.push([x,y])}const gradient=ctx.createLinearGradient(0,pad.t,0,h-pad.b);gradient.addColorStop(0,'rgba(102,213,221,.38)');gradient.addColorStop(1,'rgba(39,111,118,.015)');ctx.beginPath();ctx.moveTo(pad.l,h-pad.b);points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.lineTo(w-pad.r,h-pad.b);ctx.closePath();ctx.fillStyle=gradient;ctx.fill();ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle='#66d5dd';ctx.lineWidth=1.25;ctx.shadowColor='#66d5dd55';ctx.shadowBlur=5;ctx.stroke();ctx.shadowBlur=0;ctx.textAlign='center';ctx.textBaseline='top';[20,100,1000,10000,20000].forEach(f=>{const x=pad.l+responseX(f,pw);ctx.fillStyle='#5f6a72';ctx.fillText(f>=1000?`${f/1000}k`:f,x,h-pad.b+6)})}updateMeters();requestAnimationFrame(drawSpectrum)}
+function meterLevel(db){return clamp((db+60)/60,0,1)}
+function updateMeters(){for(let i=0;i<2;i++){const rms=20*Math.log10((state.meter.rms[i]||0)+1e-9),peak=20*Math.log10((state.meter.peak[i]||0)+1e-9);$(i?'#meterR':'#meterL').style.transform=`scaleY(${meterLevel(rms)})`;$(i?'#peakR':'#peakL').style.bottom=`${meterLevel(peak)*100}%`}const limiting=!!state.meter.limiter_active;$('#clipLed').className=`led ${state.meter.clip||limiting?'warn':''}`;$('#clipText').textContent=limiting?'LIMIT':'CLIP';const lufs=state.meter.short_term_lufs;$('#shortTermLufs').textContent=Number.isFinite(lufs)?`${lufs.toFixed(1)} LUFS`:'-- LUFS';const comp=Number.isFinite(state.meter.loudness_comp_db)?state.meter.loudness_comp_db:state.graph&&state.graph.loudness_comp_db;$('#liveLoudnessComp').textContent=Number.isFinite(comp)?fmtDb(comp):'-- dB'}
+function setDiagnosticsOpen(open){
+  $('#diagnosticsDrawer').classList.toggle('open',open);
+  $('#diagnosticsDrawer').setAttribute('aria-hidden',String(!open));
+  $('#diagnosticsBackdrop').classList.toggle('hidden',!open);
+}
+function updateDiagnostics(data){
+  if(!data)return;state.diagnostics=data;
+  for(const id of ['healthCapsule','drawerHealth']){const el=$('#'+id);el.textContent=data.label;el.className=`health-pill ${data.health}`}
+  $('#diagState').textContent=`${state.stream.state||'IDLE'} · ${state.stream.phase||'空闲'}`;
+  $('#diagDspAverage').textContent=data.dsp_average_ms.toFixed(3);
+  $('#diagDspPeak').textContent=`${data.dsp_peak_ms.toFixed(3)} ms peak`;
+  $('#diagBudget').textContent=`${data.block_budget_ms.toFixed(2)} ms`;
+  const dspRatio=data.dsp_average_ms/Math.max(.001,data.block_budget_ms);
+  $('#dspLoadBar').style.width=`${clamp(dspRatio*100,0,100)}%`;
+  $('#dspLoadBar').style.background=dspRatio>.9?'#e46e5f':dspRatio>.65?'#e8b76a':'linear-gradient(90deg,#4fa585,#7dd8b0)';
+  $('#diagDspNote').textContent=dspRatio>.9?'DSP 超载':dspRatio>.65?'负载偏高':'算力充裕';
+  $('#ringLevelText').textContent=`${data.level_percent.toFixed(1)}%`;
+  $('#ringLevelBar').style.width=`${clamp(data.level_percent,0,100)}%`;
+  $('#ringLevelBar').style.background=data.level_percent>75||data.level_percent<25?'#e8b76a':'linear-gradient(90deg,#4fa585,#7dd8b0)';
+  const ppm=data.resample_ppm||0;
+  $('#driftAdjustments').textContent=`${ppm>=0?'+':''}${ppm.toFixed(1)} ppm`;
+  $('#ringFrames').textContent=`${data.frames} / ${data.capacity_frames} frames`;
+  const targetMs=state.stream.target_buffer_ms!==undefined?state.stream.target_buffer_ms:(data.target_buffer_ms||0);
+  $('#ringTarget').textContent=`目标 ${targetMs.toFixed(0)} ms · ${data.primed?'已放音':'预灌注'}`;
+  $('#diagRingXrun').textContent=data.ring_xrun;
+  $('#diagRingUnderflow').textContent=data.ring_underflow;
+  $('#diagRingOverflow').textContent=data.ring_overflow;
+  $('#diagPortXrun').textContent=data.portaudio_xrun;
+  $('#diagUpstream').textContent=data.upstream_drops;
+  $('#diagConclusion').textContent=data.conclusion;
+  const events=$('#diagEvents');events.innerHTML='';
+  if(!data.events.length){events.innerHTML='<div class="tiny py-5 text-center">暂无设备事件</div>'}
+  else data.events.slice().reverse().forEach(item=>{const row=document.createElement('div');row.className='diag-event';const time=document.createElement('time'),message=document.createElement('span');time.textContent=item.time.slice(11,23);message.textContent=item.message;row.append(time,message);events.append(row)});
+}
+$('#healthCapsule').onclick=()=>setDiagnosticsOpen(true);
+$('#closeDiagnostics').onclick=$('#closeDiagnosticsBottom').onclick=()=>setDiagnosticsOpen(false);
+$('#diagnosticsBackdrop').onclick=()=>setDiagnosticsOpen(false);
+$('#dismissDiagnostic').onclick=()=>{state.dismissedError=state.stream.error||state.stream.notice||'';$('#diagnosticBanner').classList.add('hidden')};
+$('#clearDiagnostics').onclick=async()=>{try{updateDiagnostics(await post('/api/diagnostics/clear'));toast('诊断计数与日志已清空','success')}catch(e){toast(e.message,'error')}};
+$('#stabilityMode').onchange=async event=>{
+  if(state.streamPending)return;const enabled=event.target.checked;state.streamPending=true;updateStream(state.stream);
+  try{state.stream=await post('/api/stream/stability',{enabled});event.target.checked=state.stream.stability_mode;toast(enabled?'蓝牙高稳模式已启用：目标缓冲 240 ms':'已恢复标准防抖：目标缓冲 180 ms','success')}
+  catch(e){event.target.checked=!enabled;toast(e.message,'error')}
+  finally{state.streamPending=false;updateStream(state.stream)}
+};
+$('#copyDiagnostics').onclick=async()=>{
+  const report={product:'AuraSim Pro',generated_at:new Date().toISOString(),stream:state.stream,diagnostics:state.diagnostics};
+  const text=JSON.stringify(report,null,2);
+  try{await navigator.clipboard.writeText(text);toast('诊断报告已复制，可直接粘贴排错','success')}catch(e){
+    const area=document.createElement('textarea');area.value=text;document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();toast(ok?'诊断报告已复制':'复制失败，请允许剪贴板权限',ok?'success':'error');
+  }
+};
+$('#resetEngine').onclick=async()=>{
+  if(state.resetPending)return;state.resetPending=true;const button=$('#resetEngine'),controller=new AbortController();button.disabled=true;button.textContent='正在安全重置...';
+  const timeout=setTimeout(()=>controller.abort(),5000);
+  try{
+    const data=await post('/api/devices/refresh',undefined,{signal:controller.signal});
+    populateDevices(data.devices,data.preferred);state.stream=data.stream;updateStream(data.stream);toast('所有流已关闭，PortAudio 与设备列表已安全刷新','success');
+  }catch(e){toast(e.name==='AbortError'?'重置超过 5 秒，请检查蓝牙设备后重试':e.message,'error')}
+  finally{clearTimeout(timeout);state.resetPending=false;button.disabled=false;button.textContent='↻ 刷新/重置引擎'}
+};
+let wsRetryDelay=1200;
+function connectAnalyzer(){const protocol=location.protocol==='https:'?'wss':'ws',ws=new WebSocket(`${protocol}://${location.host}/ws/analyzer`);ws.onopen=()=>{wsRetryDelay=1200;$('#wsLed').className='led on'};ws.onmessage=e=>{const data=JSON.parse(e.data);state.spectrum=data.spectrum;state.meter=data.meter;updateStream(data.stream);updateDiagnostics(data.diagnostics)};ws.onclose=()=>{$('#wsLed').className='led';const delay=wsRetryDelay;wsRetryDelay=Math.min(6000,Math.round(wsRetryDelay*1.8));setTimeout(connectAnalyzer,delay)};ws.onerror=()=>ws.close()}
+
+let searchTimer;
+$('#autoeqSearch').addEventListener('input',e=>{clearTimeout(searchTimer);const q=e.target.value.trim();if(q.length<2){$('#searchResults').innerHTML='';$('#searchHint').classList.remove('hidden');return}searchTimer=setTimeout(()=>searchAutoEq(q),280)});
+async function searchAutoEq(q){$('#searchSpinner').classList.remove('hidden');try{const data=await api(`/api/autoeq/search?q=${encodeURIComponent(q)}&limit=40`);if($('#autoeqSearch').value.trim()!==q)return;$('#searchHint').classList.add('hidden');$('#indexCount').textContent=data.total_cached.toLocaleString();const container=$('#searchResults');container.innerHTML='';if(!data.results.length){container.innerHTML='<div class="text-center text-[#707b83] py-16">没有匹配型号，请尝试更短的关键词。</div>';return}data.results.forEach(item=>{const row=document.createElement('div');row.className='search-result';const name=document.createElement('div');name.className='flex-1 min-w-0';name.innerHTML='<div class="truncate text-[12px]"></div><div class="tiny truncate mt-1"></div>';name.children[0].textContent=item.name;name.children[1].textContent=decodeURIComponent(item.path);const source=document.createElement('button');source.textContent='设为我的源耳机';source.onclick=()=>downloadPreset(item.name,'source',source);const target=document.createElement('button');target.textContent='试听';target.onclick=()=>downloadPreset(item.name,'target',target);const museum=document.createElement('button');museum.textContent='★ 博物馆';museum.title='下载真实 AutoEq 并持久化到首页博物馆';museum.onclick=()=>downloadPreset(item.name,'target',museum,true);row.append(name,source,target,museum);container.append(row)})}catch(e){toast(e.message,'error')}finally{$('#searchSpinner').classList.add('hidden')}}
+function upsertPreset(preset){const index=state.presets.findIndex(p=>p.id===preset.id);if(index>=0)state.presets[index]=preset;else state.presets.push(preset)}
+async function downloadPreset(name,role,button,museum=false){
+  button.disabled=true;const oldText=button.textContent;button.textContent='下载中';
+  try{
+    let preset=state.presets.find(p=>p.role===role&&p.name===name);
+    if(!preset){const data=await post('/api/autoeq/download',{name,role,source_type:'unknown'});preset=data.preset;upsertPreset(preset)}
+    if(role==='target'){renderPresets();buildAbxOptions();await updateConfig({target_id:preset.id,target_enabled:true})}
+    else{sourceOptions(preset.id);buildAbxOptions();selectSource(preset.id)}
+    toast(museum?`已加入首页博物馆并持久化：${name}`:`已加载真实 AutoEq：${name}`,'success');
+  }catch(e){toast(e.message,'error')}finally{button.disabled=false;button.textContent=oldText}
+}
+$('#presetFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const text=await file.text(),name=file.name.replace(/\s*ParametricEQ\.txt$/i,'').replace(/\.txt$/i,'');const data=await post('/api/autoeq/import',{name,text,role:$('#importRole').value});upsertPreset(data.preset);buildAbxOptions();if(data.preset.role==='target'){renderPresets();await updateConfig({target_id:data.preset.id})}else{sourceOptions(data.preset.id);selectSource(data.preset.id)}toast(`已导入真实参数并持久化：${name}`,'success')}catch(e){toast(e.message,'error')}finally{e.target.value=''}};
+$('#refreshIndex').onclick=async e=>{e.target.disabled=true;try{const data=await post('/api/autoeq/refresh');$('#indexCount').textContent=data.count.toLocaleString();toast(`已缓存 ${data.count} 个官方型号`,'success')}catch(e){toast(e.message,'error')}finally{e.target.disabled=false}};
+
+function abxFields(name){return `<div class="grid grid-cols-2 gap-3"><div class="col-span-2"><label class="label">源耳机</label><select data-field="source_id" class="control w-full abx-source"></select></div><div class="col-span-2"><label class="label">目标耳机</label><select data-field="target_id" class="control w-full abx-target"></select></div><div><label class="label">播放器韵味</label><select data-field="player" class="control w-full"><option value="transparent">Transparent</option><option value="tube">Tube Warmth</option><option value="analog">Sony Analog</option><option value="nos">NOS R2R</option></select></div><div><label class="label">Crossfeed</label><select data-field="crossfeed" class="control w-full"><option value="off">关闭</option><option value="light">轻度</option><option value="medium">中度</option></select></div><div class="col-span-2"><label class="label flex justify-between"><span>模拟浓度</span><span data-intensity-label class="mono gold">100%</span></label><input data-field="intensity" type="range" min="0" max="150" value="100"></div><div class="col-span-2 flex items-center gap-5 mt-1"><label class="flex items-center gap-2 text-[11px]"><input data-field="source_enabled" type="checkbox" checked> 源矫正</label><label class="flex items-center gap-2 text-[11px]"><input data-field="target_enabled" type="checkbox" checked> 目标染色</label><label class="flex items-center gap-2 text-[11px] ml-auto"><input data-field="bypass" type="checkbox"> 全 Bypass</label></div></div>`}
+$$('[data-abx-config]').forEach(panel=>{panel.querySelector('.abx-fields').innerHTML=abxFields(panel.dataset.abxConfig);const slider=panel.querySelector('[data-field=intensity]');slider.oninput=()=>{panel.querySelector('[data-intensity-label]').textContent=`${slider.value}%`;rangeFill(slider)}});
+function buildAbxOptions(){if(!state.config)return;$$('[data-abx-config]').forEach(panel=>{const side=panel.dataset.abxConfig;for(const [selector,role,current] of [['.abx-source','source',state.config.source_id],['.abx-target','target',side==='b'?state.config.target_id:'flat']]){const select=panel.querySelector(selector),old=select.value||current;select.innerHTML='';const list=role==='target'&&side==='a'?[{id:'flat',name:'原声 / 全 Bypass',role:'target'},...state.presets.filter(p=>p.role===role)]:state.presets.filter(p=>p.role===role);list.forEach(p=>select.add(new Option(p.name,p.id)));if([...select.options].some(o=>o.value===old))select.value=old}if(side==='a')panel.querySelector('[data-field=bypass]').checked=true})}
+function readAbxConfig(panel){const base={...state.config,bypass:false,player_amount:state.config.player_amount,volume:state.config.volume,low_safety:true,low_cap_db:state.config.low_cap_db};panel.querySelectorAll('[data-field]').forEach(el=>{const key=el.dataset.field;if(el.type==='checkbox')base[key]=el.checked;else if(key==='intensity')base[key]=Number(el.value)/100;else base[key]=el.value});if(base.target_id==='flat'){base.target_id=state.config.target_id;base.bypass=true}return base}
+function renderRoundDots(abx){const dots=$('#roundDots');dots.innerHTML='';for(let i=1;i<=10;i++){const d=document.createElement('div');d.className=`round-dot ${i<=abx.answered?'done':i===abx.round?'current':''}`;dots.append(d)}$('#abxRound').textContent=String(abx.round).padStart(2,'0')}
+function showAbxTest(abx){state.abx=true;$('#strictLoudness').checked=true;$('#strictLoudness').disabled=true;$('#abxSetup').classList.add('hidden');$('#abxResult').classList.add('hidden');$('#abxTest').classList.remove('hidden');$('#responsePanel').classList.add('blind');renderRoundDots(abx)}
+$('#startAbx').onclick=async()=>{if(!state.stream.running){toast('请先启动 BlackHole → 物理输出音频流，再开始 ABX','error');return}try{const a=readAbxConfig($('[data-abx-config=a]')),b=readAbxConfig($('[data-abx-config=b]'));showAbxTest(await post('/api/abx/start',{a,b,rounds:10}));$$('[data-listen]').forEach(b=>b.classList.toggle('listening',b.dataset.listen==='A'));toast('双盲会话已开始：主曲线已隐藏，参数映射不会下发','success')}catch(e){toast(e.message,'error')}};
+$$('[data-listen]').forEach(button=>button.onclick=async()=>{try{const data=await post('/api/abx/listen',{slot:button.dataset.listen});$$('[data-listen]').forEach(b=>b.classList.toggle('listening',b===button));renderRoundDots(data)}catch(e){toast(e.message,'error')}});
+$$('[data-answer]').forEach(button=>button.onclick=async()=>{button.disabled=true;try{const data=await post('/api/abx/answer',{guess:button.dataset.answer});if(!data.active){state.abx=false;$('#strictLoudness').disabled=false;$('#strictLoudness').checked=state.config.strict_loudness;$('#abxTest').classList.add('hidden');$('#abxResult').classList.remove('hidden');$('#responsePanel').classList.remove('blind');$('#resultCorrect').textContent=data.correct;$('#resultP').textContent=data.p_value.toFixed(6);$('#resultSig').textContent=data.significant?'p < 0.05':'n.s.';$('#resultText').textContent=data.significant?'结果达到统计显著：在本次 10 轮测试中，纯猜测不足以很好解释你的表现。可重复实验以进一步确认。':'结果未达到统计显著：本次测试不能排除纯猜测。这不证明差异不存在，只说明当前样本下证据不足。'}else renderRoundDots(data)}catch(e){toast(e.message,'error')}finally{button.disabled=false}});
+async function cancelAbx(){try{await post('/api/abx/cancel');state.abx=false;$('#abxTest').classList.add('hidden');$('#abxSetup').classList.remove('hidden');$('#responsePanel').classList.remove('blind');await loadState()}catch(e){toast(e.message,'error')}}
+$('#cancelAbx').onclick=cancelAbx;$('#restartAbx').onclick=()=>{$('#abxResult').classList.add('hidden');$('#abxSetup').classList.remove('hidden');loadState()};
+
+(async function init(){await loadState();resizeCanvases();connectAnalyzer();drawSpectrum()})();
+</script>
+</body>
+</html>
