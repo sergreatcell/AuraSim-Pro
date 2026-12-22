@@ -34,10 +34,10 @@ def test_presets_endpoint_returns_full_catalog():
     assert response.status_code == 200
     data = response.json()
     assert data["counts"] == {
-        "total": 216, "targets": 204, "sources": 12, "edm_clean_u": 32,
+        "total": 351, "targets": 338, "sources": 13, "edm_clean_u": 70,
     }
-    assert data["categories"]["legend_iem"] == 98
-    assert len(data["presets"]) == 216
+    assert data["categories"]["legend_iem"] == 187
+    assert len(data["presets"]) == 351
     assert any(
         preset["id"] == "edm_variations" and preset["price_cny"] == 3500
         for preset in data["presets"]

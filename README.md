@@ -12,7 +12,7 @@ AuraSim Pro captures system audio through a virtual loopback device, applies sou
 ## 功能亮点 | Highlights
 
 - **真实测量**：所有内置耳机参数均由脚本从 AutoEq 官方结果拉取并校验，不生成虚构频响。
-- **全时代博物馆**：204 款目标耳机，覆盖超旗舰大耳、中端监听、传奇 IEM、基准与潮流分类；含「⚡ 电子乐 / 清亮 U 型精选」专题；支持品牌、型号、中文标签搜索和本地收藏。
+- **全时代博物馆**：338 款目标耳机（另有 13 款源耳机，共 351 条预设），覆盖超旗舰大耳、中端监听、传奇 IEM、基准与潮流分类；v1.0 封版补全仅收录纯有线 HiFi 型号；含 70 款「⚡ 电子乐 / 清亮 U 型精选」专题；支持品牌、型号、中文标签搜索和本地收藏。
 - **双向源/目标库**：任意 AutoEq 型号可设为目标或源耳机；支持外部 Equalizer APO、Squiglink、autoeq.app 风格 PEQ 文本。
 - **科学 DSP**：RBJ 二阶节、左右声道独立状态、单块交叉淡化、ITU-R BS.1770 K 加权严格等响度、统一净空与透明软限幅。
 - **稳定双流**：输入/输出解耦，采样级浮点环形缓冲，连续 PI 微重采样，180/240 ms 预灌注，蓝牙看门狗与五态启停。
@@ -78,7 +78,7 @@ python -m pytest -q
 重新生成真实预装数据库：
 
 ```bash
-python autoeq_fetcher.py --refresh --bundle
+python autoeq_fetcher.py --update
 ```
 
 脚本会逐项打印真实匹配名称、下载失败与未命中清单；缺失型号绝不会由相似旧型号替代。

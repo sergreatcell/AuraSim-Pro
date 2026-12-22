@@ -31,25 +31,28 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 def test_real_bundle_is_complete_and_not_empty():
     payload = json.loads((DATA / "bundled_presets.json").read_text())
     presets = payload["presets"]
-    assert len(presets) == 216
+    assert len(presets) == 351
     measured = [p for p in presets if not p["neutral"]]
-    assert len(measured) == 214
+    assert len(measured) == 349
     targets = [p for p in presets if p["role"] == "target"]
     sources = [p for p in presets if p["role"] == "source"]
-    assert len(targets) == 204
-    assert len(sources) == 12
+    assert len(targets) == 338
+    assert len(sources) == 13
     assert set(payload["missing"]) == {
-        "Apple AirPods 5", "Apple AirPods Pro 3", "JVC HA-FX1200", "Vision Ears Phonix",
+        "Apple AirPods 5", "Apple AirPods Pro 3", "Audio-Technica ATH-IM04",
+        "Audio-Technica ATH-WP900", "FiiO JD7", "Grado GS1000e", "JVC HA-FX1200",
+        "Ollo Audio S4X", "Sennheiser IE 100 Pro", "Sony MDR-EX650",
+        "Subtonic Storm", "Vision Ears Phonix", "Westone Mach 60",
     }
     assert all(p["category"] and p["style"] for p in targets)
     categories = {category: sum(p["category"] == category for p in targets) for category in {
         "flagship_over_ear", "midfi_studio", "legend_iem", "reference_lifestyle",
     }}
     assert categories == {
-        "flagship_over_ear": 57, "midfi_studio": 35, "legend_iem": 98, "reference_lifestyle": 14,
+        "flagship_over_ear": 74, "midfi_studio": 63, "legend_iem": 187, "reference_lifestyle": 14,
     }
     edm = [p for p in targets if "edm_clean_u" in p.get("tags", [])]
-    assert len(edm) == 32
+    assert len(edm) == 70
     assert all(p.get("price_cny") for p in edm if p["id"].startswith("edm_") and p["id"] != "edm_ie800")
     assert sum(bool(p.get("price_cny")) for p in edm) == 25
     selected = {p["id"]: p["name"] for p in targets}
@@ -60,6 +63,8 @@ def test_real_bundle_is_complete_and_not_empty():
     assert sources_by_id["he400se_source"]["autoeq_name"] == "HIFIMAN HE400se (stealth magnet)"
     assert sources_by_id["dt880_source"]["autoeq_name"] == "Beyerdynamic DT 880 (250 Ohm)"
     assert sources_by_id["dunu_dn2000j"]["autoeq_name"] == "DUNU DN2000J"
+    assert sources_by_id["zero2_source"]["autoeq_name"] == "7Hz Salnotes Zero 2"
+    assert sources_by_id["zero2_source"]["source_type"] == "sealed_iem"
     assert all(p["sha256"] and "Filter 1: ON" in p["text"] for p in measured)
     index = json.loads((DATA / "autoeq_index.json").read_text())
     assert index["count"] >= 6000

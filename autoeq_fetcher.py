@@ -30,6 +30,7 @@ EDM_CATEGORY = "edm_clean_u"
 MY_SOURCE_IDS = (
     "airpods4_anc", "akg_k67", "dunu_dn2000j", "xba_a2_source",
     "he400se_source", "dt880_source", "mdr_z7_source", "er4sr_source",
+    "zero2_source",
 )
 
 # Candidate order is deliberate: exact standard versions first, then explicitly
@@ -61,6 +62,7 @@ BUNDLED = [
     _spec("airpods5", "Apple AirPods 5", "source", "source", "新一代半入耳 · 自适应音频", source_type="open_ear"),
     _spec("airpodspro2", "Apple AirPods Pro 2", "source", "source", "密闭入耳 · ANC 参考", "Apple AirPods Pro2", "Apple Airpods Pro 2", "Apple AirPods Pro (2nd generation)", source_type="sealed_iem"),
     _spec("airpodspro3", "Apple AirPods Pro 3", "source", "source", "新一代密闭入耳 · ANC", source_type="sealed_iem"),
+    _spec("zero2_source", "7Hz x Crinacle Zero 2", "source", "source", "Crinacle 联名参考 · 百元科学塞", "7Hz Salnotes Zero 2", source_type="sealed_iem"),
     _spec("er4sr_source", "Etymotic ER4SR", "source", "source", "Etymotic ER4SR / ER4SE · 中性高解析", "Etymotic ER4SR", "Etymotic ER4S", source_type="sealed_iem"),
     _spec("xba_a2_source", "Sony XBA-A2", "source", "source", "索尼圈铁 · 温润流行", source_type="sealed_iem"),
     _spec("mdr_z7_source", "Sony MDR-Z7", "source", "source", "索尼封闭大耳 · 厚实低频", source_type="closed_over_ear"),
@@ -282,6 +284,171 @@ BUNDLED = [
     _spec("edm_variations", "Moondrop Variations", "target", "legend_iem", "200Hz 洁癖清亮 U 型静电塞鼻祖", tags=(EDM_CATEGORY,), price_cny=3500, price_note="200Hz 洁癖清亮 U 型静电塞鼻祖"),
     _spec("edm_helios", "Symphonium Helios", "target", "legend_iem", "极度洁癖 U 型电子乐大魔王", "Symphonium Audio Helios", tags=(EDM_CATEGORY,), price_cny=7500, price_note="极度洁癖 U 型电子乐大魔王"),
     _spec("edm_ie800", "Sennheiser IE 800", "target", "legend_iem", "初代陶瓷微动圈 · 对比 IE 800 S [停产传奇]", tags=(EDM_CATEGORY,), discontinued=True),
+
+    # === v1.0 封版：Oriolus 黄鹂全家桶 ===
+    _spec("oriolus_mk2", "Oriolus Mk2", "target", "legend_iem", "黑黄鹂 · 经典一圈三铁人声女毒传奇"),
+    _spec("oriolus_forsteni", "Oriolus Forsteni", "target", "legend_iem", "灰黄鹂 · 经典一圈两铁"),
+    _spec("oriolus_finschi", "Oriolus Finschi", "target", "legend_iem", "水黄鹂 · 一圈一铁经典"),
+    _spec("oriolus_mellianus", "Oriolus Mellianus", "target", "legend_iem", "银黄鹂 · 十动铁旗舰"),
+    _spec("oriolus_traillii", "Oriolus Traillii", "target", "legend_iem", "朱鹂 · 四万元神坛塞皇"),
+    _spec("oriolus_szalayi", "Oriolus Szalayi", "target", "legend_iem", "褐黄鹂 · 圈铁平板三混合"),
+    _spec("oriolus_percivali", "Oriolus Percivali", "target", "legend_iem", "白黄鹂 · 静电圈铁"),
+    _spec("oriolus_isabellae", "Oriolus Isabellae", "target", "legend_iem", "伊莎贝拉 · 温润人声动圈"),
+
+    # === v1.0 封版：欧美日经典老名宿 ===
+    _spec("ue900s", "Ultimate Ears UE900S", "target", "legend_iem", "蓝黑四动铁 · 接替 TF10 经典"),
+    _spec("ue_rm", "Ultimate Ears Reference Monitor", "target", "legend_iem", "UERM · 监听经典", "Ultimate Ears Reference Monitor", "Ultimate Ears Reference Monitors"),
+    _spec("ath_im02", "Audio-Technica ATH-IM02", "target", "legend_iem", "清亮双动铁 · 女毒老将", tags=(EDM_CATEGORY,)),
+    _spec("ath_e70", "Audio-Technica ATH-E70", "target", "legend_iem", "舞台监听三动铁 · 准确耐听"),
+    _spec("ie300", "Sennheiser IE 300", "target", "legend_iem", "新生代微动圈 · 宽松流行", "Sennheiser IE 300", "Sennheiser IE 300 (Final Audio Type E eartips)", tags=(EDM_CATEGORY,)),
+    _spec("ie400pro", "Sennheiser IE 400 Pro", "target", "legend_iem", "专业舞台监听 · 干净精准"),
+    _spec("ie500pro", "Sennheiser IE 500 Pro", "target", "legend_iem", "旗舰舞台监听 · 温润扎实"),
+    _spec("xba_n1", "Sony XBA-N1", "target", "legend_iem", "索尼圈铁 · 流行低频"),
+    _spec("mdr_7550", "Sony MDR-7550", "target", "legend_iem", "索尼舞台监听 · 均衡耐听"),
+    _spec("se315", "Shure SE315", "target", "legend_iem", "舒尔单动铁 · 中频人声"),
+    _spec("aonic5", "Shure AONIC 5", "target", "legend_iem", "可换滤网三动铁", "Shure Aonic 5 (default filter)", "Shure Aonic 5 (warm filter)", "Shure Aonic 5 (bright filter)"),
+    _spec("final_e3000", "Final Audio E3000", "target", "legend_iem", "温润暖声微动圈"),
+    _spec("final_e4000", "Final Audio E4000", "target", "legend_iem", "可换线温润动圈"),
+    _spec("final_b1", "Final Audio B1", "target", "legend_iem", "单动铁旗舰 · 清亮高雅", tags=(EDM_CATEGORY,)),
+    _spec("final_b3", "Final Audio B3", "target", "legend_iem", "双动铁 · 清亮细腻", "Final Audio B3", "Final Audio B3 (Final Audio Type E eartips)", tags=(EDM_CATEGORY,)),
+    _spec("jvc_fdx1", "JVC HA-FDX1", "target", "legend_iem", "可换滤网木振膜 · 清亮解析", "JVC HA-FDX1", "JVC HA-FDX1 (green)", tags=(EDM_CATEGORY,)),
+
+    # === v1.0 封版：FitEar 须山齿研 ===
+    _spec("fitear_tg334", "FitEar TG334", "target", "legend_iem", "ToGo 334 · 日系顶级人声毒物"),
+    _spec("fitear_mh334", "FitEar MH334", "target", "legend_iem", "须山齿研定制人声经典"),
+    _spec("fitear_parterre", "FitEar Parterre", "target", "legend_iem", "清透均衡三单元"),
+    _spec("fitear_f111", "FitEar F111", "target", "legend_iem", "单动铁 · 纯净人声"),
+
+    # === v1.0 封版：Noble Audio ===
+    _spec("noble_k10", "Noble Audio K10", "target", "legend_iem", "一代十动铁王者", "Noble Audio K10", "Noble Audio K10 Encore"),
+    _spec("noble_katana", "Noble Audio Katana", "target", "legend_iem", "武士刀九动铁 · 凌厉解析", tags=(EDM_CATEGORY,)),
+    _spec("noble_khan", "Noble Audio Khan", "target", "legend_iem", "可汗压电陶瓷混合 · 高频华丽", tags=(EDM_CATEGORY,)),
+    _spec("noble_kublai_khan", "Noble Audio Kublai Khan", "target", "legend_iem", "忽必烈骨传导混合旗舰"),
+    _spec("noble_sultan", "Noble Audio Sultan", "target", "legend_iem", "苏丹旗舰 · 温润大气", "Noble Audio Sultan", "Noble Audio Sultan SE"),
+
+    # === v1.0 封版：JH Audio ===
+    _spec("jh_layla", "JH Audio Layla", "target", "legend_iem", "蕾拉 12 动铁 · 美式人声", "JH Audio Layla (2 o'clock)", "JH Audio Layla (half bass)", "JH Audio Layla (max)", "JH Audio Layla (min)"),
+    _spec("jh_roxanne", "JH Audio Roxanne", "target", "legend_iem", "罗克珊 12 动铁 · 低频可调", "JH Audio Roxanne (2 o'clock)", "JH Audio Roxanne (mid)", "JH Audio Roxanne (max)", "JH Audio Roxanne (min)"),
+    _spec("jh_angie", "JH Audio Angie", "target", "legend_iem", "安吉 8 动铁 · 清秀女声", "JH Audio Angie (2 o'clock)", "JH Audio Angie (max)", "JH Audio Angie (min)"),
+
+    # === v1.0 封版：德国 InEar / 日本 Acoustune / Audeze 平板塞 ===
+    _spec("inear_pp8", "InEar ProPhile 8", "target", "legend_iem", "德国八动铁监听标杆", "InEar ProPhile-8", "InEar ProPhile-8 (bass)"),
+    _spec("inear_sd2", "InEar StageDiver SD2", "target", "legend_iem", "德国舞台监听双单元", "InEar StageDiver SD2"),
+    _spec("acoustune_hs1670", "Acoustune HS1670SS", "target", "legend_iem", "金属腔体动圈 · 清亮凌厉", "Acoustune HS1670", tags=(EDM_CATEGORY,)),
+    _spec("acoustune_hs1650", "Acoustune HS1650", "target", "legend_iem", "金属腔体动圈经典"),
+    _spec("acoustune_hs1551", "Acoustune HS1551", "target", "legend_iem", "黄铜腔体 · 温润动圈"),
+    _spec("audeze_lcd_i4", "Audeze LCD-i4", "target", "legend_iem", "开放式平板入耳怪兽"),
+
+    # === v1.0 封版：当代超旗舰神塞 ===
+    _spec("elysian_annihilator", "Elysian Annihilator", "target", "legend_iem", "湮灭者 · 极高频空气感天花板", "Elysian Annihilator (2023)", "Elysian Annihilator (2021)", "Elysian Annihilator (pre-2021)", tags=(EDM_CATEGORY,)),
+    _spec("elysian_diva", "Elysian Diva", "target", "legend_iem", "女武神 · 低频可调女毒", "Elysian Diva (half bass)", "Elysian Diva (max bass)", "Elysian Diva (min bass)", tags=(EDM_CATEGORY,)),
+    _spec("64a_nio", "64 Audio Nio", "target", "legend_iem", "一圈六铁混合 · 温润旗舰", "64 Audio Nio (m15 Apex module)", "64 Audio Nio (m20 Apex module)", "64 Audio Nio (m12 Apex module)"),
+    _spec("64a_tia_trio", "64 Audio Tia Trio", "target", "legend_iem", "tia 三混合 · 开阔声场"),
+    _spec("64a_volur", "64 Audio Volur", "target", "legend_iem", "双动圈七铁 · 澎湃现代", "64 Audio Volur", "64 Audio Volur (m15 Apex module)", tags=(EDM_CATEGORY,)),
+    _spec("ee_valkyrie", "Empire Ears Valkyrie", "target", "legend_iem", "帝国女武神 · 低频能量", "Empire Ears Valkyrie", "Empire Ears Valkyrie MKII", tags=(EDM_CATEGORY,)),
+    _spec("ee_hero", "Empire Ears Hero", "target", "legend_iem", "帝国英雄 · 流行能量"),
+    _spec("um_mest", "Unique Melody MEST", "target", "legend_iem", "初代骨传导混合 · 声场立体", "Unique Melody MEST"),
+    _spec("um_mest_mk3", "Unique Melody MEST MkIII", "target", "legend_iem", "三代骨传导旗舰", "Unique Melody MEST mk3"),
+    _spec("um_miracle_v2", "Unique Melody Miracle V2", "target", "legend_iem", "经典定制多动铁"),
+    _spec("dita_project_m", "DITA Project M", "target", "legend_iem", "单动圈 · 清亮现代", "Dita Audio Project M", tags=(EDM_CATEGORY,)),
+    _spec("dita_dream_xls", "DITA Dream XLS", "target", "legend_iem", "旗舰单动圈 · 丝滑华丽", "Dita Audio Dream XLS"),
+    _spec("symphonium_meteor", "Symphonium Meteor", "target", "legend_iem", "四动铁 · 温润低频", "Symphonium Audio Meteor", tags=(EDM_CATEGORY,)),
+    _spec("fatfreq_maestro_mini", "FatFreq Maestro Mini", "target", "legend_iem", "低音核弹传奇", "Fatfreq Maestro Mini", tags=(EDM_CATEGORY,)),
+
+    # === v1.0 封版：当代高口碑纯有线性价比 ===
+    _spec("dunu_falcon_ultra", "DUNU Falcon Ultra", "target", "legend_iem", "达音科隼 Ultra · 可换嘴动圈", "DUNU Falcon Ultra"),
+    _spec("dunu_kima", "DUNU Kima", "target", "legend_iem", "达音科入门动圈 · 温润"),
+    _spec("kiwi_ke4", "Kiwi Ears KE4", "target", "legend_iem", "New Meta 倾斜扩散场标杆", tags=(EDM_CATEGORY,)),
+    _spec("kiwi_quartet", "Kiwi Ears Quartet", "target", "legend_iem", "四单元可调 · 清爽 U 型", "Kiwi Ears Quartet (off-off)", "Kiwi Ears Quartet (on-on)", tags=(EDM_CATEGORY,)),
+    _spec("kiwi_melody", "Kiwi Ears Melody", "target", "legend_iem", "平板入耳 · 清爽高解析", tags=(EDM_CATEGORY,)),
+    _spec("aful_explorer", "AFUL Explorer", "target", "legend_iem", "一圈三铁 · 顺滑均衡"),
+    _spec("aful_magicone", "AFUL MagicOne", "target", "legend_iem", "神奇全频单动铁", "AFUL Acoustics MagicOne", "AFUL MagicOne (foam eartips)"),
+    _spec("simgot_ew300", "Simgot Audio EW300", "target", "legend_iem", "十周年圈铁板 · 清亮高解析", tags=(EDM_CATEGORY,)),
+    _spec("simgot_ea500", "Simgot Audio EA500", "target", "legend_iem", "可换嘴清亮动圈", "Simgot Audio EA500", tags=(EDM_CATEGORY,)),
+    _spec("moondrop_may", "Moondrop May", "target", "legend_iem", "DSP 可调 · 干净现代", "Moondrop May", "Moondrop May (3.5 mm)", tags=(EDM_CATEGORY,)),
+    _spec("moondrop_chu", "Moondrop Chu", "target", "legend_iem", "百元干净动圈鼻祖", tags=(EDM_CATEGORY,)),
+    _spec("moondrop_lan", "Moondrop LAN", "target", "legend_iem", "清亮入门动圈", tags=(EDM_CATEGORY,)),
+    _spec("moondrop_aria_snow", "Moondrop Aria Snow Edition", "target", "legend_iem", "雪月 · 清透人声"),
+    _spec("tanchjim_zero", "Tanchjim Zero", "target", "legend_iem", "天使吉米百元通透", tags=(EDM_CATEGORY,)),
+    _spec("tanchjim_ola", "Tanchjim Ola", "target", "legend_iem", "天使吉米清亮均衡", "Tanchjim Ola", "Tanchjim Ola (no filter)", tags=(EDM_CATEGORY,)),
+    _spec("tanchjim_kara", "Tanchjim Kara", "target", "legend_iem", "天使吉米温和通透", tags=(EDM_CATEGORY,)),
+    _spec("tanchjim_darling", "Tanchjim Darling", "target", "legend_iem", "天使吉米旗舰动圈"),
+    _spec("tangzu_waner_sg", "TANGZU Wan'er S.G.", "target", "legend_iem", "唐族上官婉儿 · 人声甜润", "TANGZU Wan'er S.G"),
+    _spec("truthear_hola", "Truthear Hola", "target", "legend_iem", "温润入门动圈"),
+    _spec("truthear_gate", "Truthear Gate", "target", "legend_iem", "清亮入门 · 干净均衡", tags=(EDM_CATEGORY,)),
+    _spec("thie_prestige_ltd", "ThieAudio Prestige LTD", "target", "legend_iem", "十三单元旗舰 · 华丽解析", tags=(EDM_CATEGORY,)),
+    _spec("thie_clairvoyance", "ThieAudio Clairvoyance", "target", "legend_iem", "圈铁静 · 温润均衡", tags=(EDM_CATEGORY,)),
+    _spec("thie_hype2", "ThieAudio Hype 2", "target", "legend_iem", "双动圈 · 澎湃流行", tags=(EDM_CATEGORY,)),
+    _spec("xenns_tea2", "Xenns Mangird Tea 2", "target", "legend_iem", "圈铁 · 温润耐听", "Xenns Mangird Tea2"),
+    _spec("letshuoer_cadenza4", "Letshuoer Cadenza 4", "target", "legend_iem", "四单元 · 均衡顺滑", "Shuoer Cadenza 4", tags=(EDM_CATEGORY,)),
+    _spec("letshuoer_s08", "Letshuoer S08", "target", "legend_iem", "平板入耳 · 清爽瞬态", "Shuoer S08", tags=(EDM_CATEGORY,)),
+    _spec("letshuoer_s15", "Letshuoer S15", "target", "legend_iem", "平板入耳 · 宽松细腻", "Shuoer S15", tags=(EDM_CATEGORY,)),
+    _spec("7hz_legato", "7Hz Legato", "target", "legend_iem", "双动圈 · 温暖氛围"),
+    _spec("7hz_sonus", "7Hz Sonus", "target", "legend_iem", "清亮均衡入门", tags=(EDM_CATEGORY,)),
+    _spec("seeaudio_yume", "SeeAudio Yume", "target", "legend_iem", "清透人声二次元", tags=(EDM_CATEGORY,)),
+    _spec("seeaudio_bravery", "SeeAudio Bravery", "target", "legend_iem", "清亮双动铁", tags=(EDM_CATEGORY,)),
+    _spec("fiio_fd15", "FiiO FD15", "target", "legend_iem", "大动圈 · 澎湃清亮", tags=(EDM_CATEGORY,)),
+    _spec("kz_zsn_pro", "KZ ZSN Pro", "target", "legend_iem", "百元圈铁 · V 型爽塞", tags=(EDM_CATEGORY,)),
+
+    # 需求清单内、AutoEq 官方索引确无实测的型号：仅登记为未命中，绝不生成数据。
+    _spec("ath_im04", "Audio-Technica ATH-IM04", "target", "legend_iem", "老烧经典四动铁"),
+    _spec("ie100pro", "Sennheiser IE 100 Pro", "target", "legend_iem", "入门专业监听动圈"),
+    _spec("mdr_ex650", "Sony MDR-EX650", "target", "legend_iem", "索尼入门动圈经典"),
+    _spec("westone_mach60", "Westone Mach 60", "target", "legend_iem", "威士顿 MACH 系列六单元"),
+    _spec("fiio_jd7", "FiiO JD7", "target", "legend_iem", "飞傲入门动圈"),
+    _spec("subtonic_storm", "Subtonic Storm", "target", "legend_iem", "当代超旗舰神塞"),
+
+    # === v1.0 封版：纯有线头戴大耳名门遗珠 ===
+    _spec("hd820", "Sennheiser HD 820", "target", "flagship_over_ear", "封闭式玻璃壳旗舰 · 宽阔低频"),
+    _spec("hd700", "Sennheiser HD 700", "target", "flagship_over_ear", "停产经典次旗舰 · 开阔清亮 [停产传奇]", "Sennheiser HD 700", discontinued=True),
+    _spec("hd620s", "Sennheiser HD 620S", "target", "midfi_studio", "封闭监听 · 现代均衡"),
+    _spec("hd598", "Sennheiser HD 598", "target", "midfi_studio", "老烧米色初恋经典 [停产传奇]", "Sennheiser HD 598", discontinued=True),
+    _spec("he500", "HIFIMAN HE-500", "target", "flagship_over_ear", "浓厚经典老平板 [停产传奇]", "HIFIMAN HE-500", "HIFIMAN HE-500 (FocusPad-A)", discontinued=True),
+    _spec("he400i", "HIFIMAN HE-400i", "target", "midfi_studio", "经典入门平板 · 宽松自然", "HIFIMAN HE400i", "HIFIMAN HE400i (2020)", "HIFIMAN HE400i (2016)"),
+    _spec("lcd_xc", "Audeze LCD-XC", "target", "flagship_over_ear", "封闭平板监听旗舰", "Audeze LCD-XC"),
+    _spec("mm100", "Audeze MM-100", "target", "midfi_studio", "MM 系列入门监听平板"),
+    _spec("meze_99_classics", "Meze 99 Classics", "target", "midfi_studio", "胡桃木碗暖声传奇", "Meze 99 Classics"),
+    _spec("meze_liric", "Meze Liric", "target", "flagship_over_ear", "便携封闭旗舰平板"),
+    _spec("zmf_caldera", "ZMF Caldera", "target", "flagship_over_ear", "木碗平板天花板", "ZMF Caldera (lambskin earpads)", "ZMF Caldera (cowhide earpads)", "ZMF Caldera (suede earpads)"),
+    _spec("zmf_aeolus", "ZMF Aeolus", "target", "flagship_over_ear", "手工木碗暖声", "ZMF Aeolus"),
+    _spec("zmf_atticus", "ZMF Atticus", "target", "flagship_over_ear", "封闭木碗 · 浓郁氛围", "ZMF Atticus"),
+    _spec("utopia_2022", "Focal Utopia 2022", "target", "flagship_over_ear", "新款大乌 · 铍振膜进化"),
+    _spec("focal_radiance", "Focal Radiance", "target", "flagship_over_ear", "封闭宾利联名 · 温润低频"),
+    _spec("focal_azurys", "Focal Azurys", "target", "midfi_studio", "法国封闭便携新作"),
+    _spec("focal_hadenys", "Focal Hadenys", "target", "midfi_studio", "法国开放家用新作"),
+    _spec("ndh20", "Neumann NDH 20", "target", "midfi_studio", "诺音曼封闭监听", "Neumann NDH20"),
+    _spec("ndh30", "Neumann NDH 30", "target", "midfi_studio", "诺音曼开放监听", "Neumann NDH30"),
+    _spec("austrian_hix65", "Austrian Audio Hi-X65", "target", "midfi_studio", "原 AKG 团队开放监听"),
+    _spec("austrian_hix55", "Austrian Audio Hi-X55", "target", "midfi_studio", "原 AKG 团队封闭监听"),
+    _spec("heddphone", "HEDDphone", "target", "flagship_over_ear", "德国 AMT 气动振膜怪兽", "HEDD HEDDphone", "HEDD Heddphone 2"),
+    _spec("raal_sr1a", "RAAL-requisite SR1a", "target", "flagship_over_ear", "铝带开放耳畔音箱怪兽", "RAAL SR1a", "RAAL SR1a (ear contact, OBC off)"),
+    _spec("ultrasone_ed8", "Ultrasone Edition 8", "target", "flagship_over_ear", "德国极致便携传奇"),
+    _spec("dt880_600", "Beyerdynamic DT 880 (600 Ohm)", "target", "midfi_studio", "600 欧高阻神话", "Beyerdynamic DT 880 (600 Ohm)", "Beyerdynamic DT 880 Edition (600 Ohm)"),
+    _spec("t5_3rd", "Beyerdynamic T5 (3rd Generation)", "target", "flagship_over_ear", "三代封闭特斯拉", "Beyerdynamic T5 (3rd Gen)"),
+    _spec("k872", "AKG K872", "target", "flagship_over_ear", "AKG 封闭旗舰 · 通透解析"),
+    _spec("k7xx", "AKG K7XX", "target", "midfi_studio", "Massdrop 经典开放 · 宽阔声场"),
+    _spec("k361", "AKG K361", "target", "midfi_studio", "轻量封闭监听 · 干净均衡"),
+    _spec("k271mk2", "AKG K271 MkII", "target", "midfi_studio", "经典封闭监听", "AKG K271 MKII"),
+    _spec("shp9500", "Philips SHP9500", "target", "midfi_studio", "三百元开放大耳永恒之王"),
+    _spec("shp9600", "Philips SHP9600", "target", "midfi_studio", "飞利浦开放升级款"),
+    _spec("fidelio_x3", "Philips Fidelio X3", "target", "midfi_studio", "荷兰开放旗舰 · 宽松大气"),
+    _spec("m40x", "Audio-Technica ATH-M40x", "target", "midfi_studio", "入门监听标杆"),
+    _spec("ad700x", "Audio-Technica ATH-AD700X", "target", "midfi_studio", "开放空气感入门", "Audio-Technica ATH-AD700X"),
+    _spec("w1000x", "Audio-Technica ATH-W1000X", "target", "flagship_over_ear", "经典老木碗女毒"),
+    _spec("fiio_ft1", "FiiO FT1", "target", "midfi_studio", "封闭胡桃木动圈卷王"),
+    _spec("fiio_ft3", "FiiO FT3", "target", "midfi_studio", "飞傲大动圈开放", "FiiO FT3 (pleather earpads)", "FiiO FT3 (suede earpads)"),
+    _spec("fiio_ft5", "FiiO FT5", "target", "midfi_studio", "飞傲平板大耳", "FiiO FT5 (pleather earpads)", "FiiO FT5 (suede earpads)"),
+    _spec("moondrop_para", "Moondrop Para", "target", "midfi_studio", "水月雨乐园大平板", "Moondrop Para"),
+    _spec("moondrop_venus", "Moondrop Venus", "target", "flagship_over_ear", "水月雨启明星平板"),
+    _spec("grado_hemp", "Grado Hemp", "target", "midfi_studio", "大麻木传奇 · 热情摇滚"),
+    _spec("grado_sr60e", "Grado SR60e", "target", "midfi_studio", "歌德入门传奇", "Grado SR60e", "Grado SR60x"),
+    _spec("sony_mdr_v6", "Sony MDR-V6", "target", "midfi_studio", "录音棚老鼻祖", "Sony MDR-V6"),
+    _spec("koss_kph30i", "Koss KPH30i", "target", "midfi_studio", "美国平民传奇小头戴"),
+
+    # 需求清单内、AutoEq 官方索引确无实测的型号：仅登记为未命中，绝不生成数据。
+    _spec("ath_wp900", "Audio-Technica ATH-WP900", "target", "flagship_over_ear", "枫木便携封闭旗舰"),
+    _spec("grado_gs1000e", "Grado GS1000e", "target", "flagship_over_ear", "歌德大型木碗旗舰"),
+    _spec("ollo_s4x", "Ollo Audio S4X", "target", "midfi_studio", "斯洛文尼亚参考监听"),
 ]
 
 
@@ -386,9 +553,10 @@ def resolve_entry(entries: list[dict[str, str]], spec: dict[str, Any]) -> dict[s
             return entry
 
     query = _normalized_name(spec["candidates"][0])
+    accessory = re.compile(r"earpads|eartips|sample|serial|worn|balanced|removed|mod\b", re.I)
     related = [
         entry for entry in entries
-        if query in _normalized_name(entry["name"])
+        if query in _normalized_name(entry["name"]) and not accessory.search(entry["name"])
     ]
     if not related:
         # Never replace a missing new model with a similar-looking older model.
@@ -555,7 +723,7 @@ def update_bundle(
     })
     _write_json(BUNDLE_PATH, payload)
 
-    print("\n=== 我的 8 款源耳机核查 ===", flush=True)
+    print("\n=== 源耳机核查 ===", flush=True)
     for source_id in MY_SOURCE_IDS:
         item = next((row for row in sources if row["id"] == source_id), None)
         if item and item.get("text"):
