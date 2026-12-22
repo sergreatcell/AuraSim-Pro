@@ -580,7 +580,7 @@ def build_bundle() -> dict[str, Any]:
     presets: list[dict[str, Any]] = []
     missing: list[str] = []
     for spec in BUNDLED:
-        base = {key: value for key, value in spec.items() if key != "candidates"}
+        base = {key: value for key, value in spec.items() if key not in {"candidates", "price_note"}}
         if spec["id"] in {"flat", "harman"}:
             base.update({"neutral": True, "text": "", "sha256": None})
             presets.append(base)
@@ -625,7 +625,7 @@ def _spec_metadata(spec: dict[str, Any], entry: dict[str, str], text: str) -> di
     """Build one persisted preset without inventing any measured values."""
     item = {
         key: value for key, value in spec.items()
-        if key != "candidates" and not (key == "tags" and not value)
+        if key not in {"candidates", "price_note"} and not (key == "tags" and not value)
     }
     item.update({
         "name": spec["name"],
@@ -666,13 +666,15 @@ def update_bundle(
             old = by_id.get(spec["id"], {})
             item = {
                 key: value for key, value in spec.items()
-                if key != "candidates" and not (key == "tags" and not value)
+                if key not in {"candidates", "price_note"} and not (key == "tags" and not value)
             }
             item.update({
                 "name": old.get("name", spec["name"]),
                 "requested_name": spec["name"],
                 "neutral": True, "text": "", "sha256": None,
             })
+            if "price_cny" in old:
+                item["price_cny"] = old["price_cny"]
             updates[spec["id"]] = item
             continue
         entry = resolve_entry(entries, spec)
@@ -695,6 +697,8 @@ def update_bundle(
         item = _spec_metadata(spec, entry, text)
         if old:
             item["name"] = old.get("name", spec["name"])
+            if "price_cny" not in item and "price_cny" in old:
+                item["price_cny"] = old["price_cny"]
         updates[spec["id"]] = item
         print(f"[真实 AutoEq] {spec['id']}: {entry['name']}", flush=True)
 

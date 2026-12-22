@@ -6,11 +6,26 @@ from unittest.mock import patch
 os.environ["AURASIM_NO_BROWSER"] = "1"
 
 from fastapi.testclient import TestClient
+import pytest
 
 import app as server
 
 
 client = TestClient(server.app)
+
+
+@pytest.fixture(autouse=True)
+def isolate_user_state(tmp_path):
+    original_state = server.public_user_state()
+    original_config = server.engine.compiled.config
+    server.user_state.clear()
+    server.user_state.update(server.DEFAULT_USER_STATE)
+    server.engine.configure(server.EngineConfig())
+    with patch.object(server, "USER_STATE_PATH", tmp_path / "user_state.json"):
+        yield
+    server.user_state.clear()
+    server.user_state.update(original_state)
+    server.engine.configure(original_config)
 
 
 def test_home_and_state_are_available():
@@ -27,6 +42,8 @@ def test_home_and_state_are_available():
     assert data["graph"]["reference_headroom_db"] == -8.5
     assert len(data["presets"]) >= 98
     assert isinstance(data["devices"], list)
+    assert "active_category" in data["user_state"]
+    assert "bypass" not in data["user_state"]
 
 
 def test_presets_endpoint_returns_full_catalog():
@@ -153,4 +170,67 @@ def test_abx_blind_session_and_statistical_result():
     finally:
         if server.abx_session is not None:
             client.post("/api/abx/cancel")
+        server.engine.configure(original)
+
+
+def test_user_state_round_trip_and_restart_config(tmp_path):
+    path = tmp_path / "user_state.json"
+    original = server.public_user_state()
+    payload = {
+        "input_device_name": "BlackHole 2ch", "output_device_name": " unplugged headphone ",
+        "buffer_size": 1024, "master_volume": 0.73,
+        "source_preset": "zero2_source", "source_correction_enabled": True,
+        "bass_protection_enabled": False, "bass_protection_limit_db": 6.0,
+        "target_preset": "ie800s", "target_coloring_enabled": True,
+        "intensity": 0.9, "crossfeed_mode": "light", "player_character": "tube",
+        "player_amount": 0.42, "equal_loudness_lock": False,
+        "bluetooth_stable_mode": True, "active_category": "favorites",
+        "favorites": ["ie800s", "oriolus_mk2"],
+        "device_bindings": {"BlackHole 2ch": "zero2_source"},
+        "low_safety_overrides": {"BlackHole 2ch|zero2_source": False},
+    }
+    try:
+        with patch.object(server, "USER_STATE_PATH", path):
+            response = client.post("/api/user-state", json=payload)
+            assert response.status_code == 200
+            assert response.json()["user_state"]["favorites"] == payload["favorites"]
+            on_disk = json.loads(path.read_text(encoding="utf-8"))
+            assert on_disk["master_volume"] == 0.73
+            assert "bypass" not in on_disk
+            restored = server.load_user_state()
+            config = server.config_from_user_state(restored)
+            assert restored["buffer_size"] == 1024
+            assert restored["active_category"] == "favorites"
+            assert config.source_id == "zero2_source"
+            assert config.target_id == "ie800s"
+            assert config.volume == 0.73
+            assert config.low_safety is False
+            assert config.low_cap_db == 6.0
+            assert config.player == "tube"
+            assert config.strict_loudness is False
+            assert config.bypass is False
+    finally:
+        server.user_state.clear()
+        server.user_state.update(original)
+
+
+def test_user_guide_and_merged_peq_export():
+    guide = client.get("/api/user-guide")
+    assert guide.status_code == 200
+    assert "AuraSim Pro 完整使用说明书" in guide.text
+    original = server.engine.compiled.config
+    try:
+        response = client.post("/api/config", json={
+            "source_id": "zero2_source", "target_id": "oriolus_mk2",
+            "intensity": 0.9, "low_safety": False,
+        })
+        assert response.status_code == 200
+        exported = client.get("/api/export/peq")
+        assert exported.status_code == 200
+        assert "Preamp:" in exported.text
+        assert "Filter 1: ON" in exported.text
+        assert "Source: 7Hz x Crinacle Zero 2" in exported.text
+        assert "Target: Oriolus Mk2" in exported.text
+        assert "attachment" in exported.headers["content-disposition"]
+    finally:
         server.engine.configure(original)

@@ -22,6 +22,7 @@ logs/
 # Personal imports and listening preferences
 /data/custom_presets.json
 /data/custom_sources.json
+/data/user_state.json
 
 # Local editor settings
 .vscode/

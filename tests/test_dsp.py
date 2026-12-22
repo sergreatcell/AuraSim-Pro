@@ -54,7 +54,9 @@ def test_real_bundle_is_complete_and_not_empty():
     edm = [p for p in targets if "edm_clean_u" in p.get("tags", [])]
     assert len(edm) == 70
     assert all(p.get("price_cny") for p in edm if p["id"].startswith("edm_") and p["id"] != "edm_ie800")
-    assert sum(bool(p.get("price_cny")) for p in edm) == 25
+    assert sum(bool(p.get("price_cny")) for p in edm) == len(edm)
+    assert all("price_cny" in p and p["price_cny"] is not None for p in targets)
+    assert all("price_note" not in p for p in targets)
     selected = {p["id"]: p["name"] for p in targets}
     assert selected["he1"] == "Sennheiser HE 1 Orpheus 2"
     assert selected["u12t_m15"] == "64 Audio U12t (m15 Apex module)"

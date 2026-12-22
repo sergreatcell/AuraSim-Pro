@@ -1,4 +1,4 @@
-# AuraSim Pro
+# AuraSim Pro · v1.0.0
 
 **跨平台、系统级、科学测量驱动的实时耳机模拟与音频健康诊断工具。**  
 A cross-platform, system-wide headphone simulation and audio diagnostics workstation powered by real laboratory measurements.
@@ -9,6 +9,8 @@ AuraSim Pro 从虚拟声卡实时采集系统音频，在有状态 DSP 引擎中
 
 AuraSim Pro captures system audio through a virtual loopback device, applies source calibration and target headphone simulation in a stateful stereo DSP engine, and plays the result through a physical output. It includes a large headphone museum, exact-binomial ABX testing, adaptive clock-drift compensation, and a live diagnostics drawer.
 
+**v1.0.0 正式封版**：完整中文说明书、全状态重启记忆、整页滚动博物馆、全量参考价与一键合并 PEQ 导出均已内置。
+
 ## 功能亮点 | Highlights
 
 - **真实测量**：所有内置耳机参数均由脚本从 AutoEq 官方结果拉取并校验，不生成虚构频响。
@@ -18,6 +20,8 @@ AuraSim Pro captures system audio through a virtual loopback device, applies sou
 - **稳定双流**：输入/输出解耦，采样级浮点环形缓冲，连续 PI 微重采样，180/240 ms 预灌注，蓝牙看门狗与五态启停。
 - **健康诊断**：DSP 单块耗时、缓冲水位、Ring/PortAudio XRun、上游音源断流归因、最近事件和一键诊断报告。
 - **跨平台桌面**：pywebview 原生窗口；不可用时降级至 Chrome/Edge 独立应用窗口。
+- **v1.0.0 易用性封版**：338 款目标耳机均有参考价；设备、音量、预设、收藏与分类在 300ms 防抖后持久化，重启无缝恢复；博物馆整页滚动并默认展示 24 款。
+- **说明书与移动联动**：顶部「使用说明」抽屉与 [USER_GUIDE.md](USER_GUIDE.md) 同源；LIVE TRANSFER FUNCTION 可导出当前源矫正 + 目标模拟的标准 Equalizer APO 合并 PEQ。
 
 ## 架构 | Architecture
 
@@ -34,6 +38,8 @@ flowchart LR
     J[AutoEq Official Measurements] --> K[Validated Preset Cache]
     K --> E
 ```
+
+完整中文使用说明书：[USER_GUIDE.md](USER_GUIDE.md)。
 
 ## 三步安装 | Three-step setup
 
@@ -87,6 +93,7 @@ python autoeq_fetcher.py --update
 
 - 所有处理默认仅监听本机 `127.0.0.1`。
 - `data/autoeq_index.json` 为可重建的大型在线索引缓存，不纳入版本控制。
+- `data/user_state.json` 保存个人设备、音量、预设与收藏状态，已加入 Git 忽略；删除即可恢复默认设置。
 - 诊断报告仅包含音频状态、性能计数与设备事件，不包含音乐内容或个人身份信息。
 - AutoEq 测量数据的上游权利与许可归原作者及相应测量社区所有；再分发前请同时遵守上游条款。
 
